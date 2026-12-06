@@ -95,7 +95,7 @@ const destinations = [
     subtitle: "Untouched landscapes and authentic traditions.",
     description:
       "A quieter and less explored side of the country, defined by impressive mountain scenery, traditional communities and a strong connection to nature.",
-    places: ["Plav", "Gusinje", "Prokletije"],
+    places: ["Plav", "Gusinje", "Prokletije", "Berane"],
     experiences: "Hiking · Authenticity · Hidden gems",
     image: "/images/prokletije.jpg",
     alt: "Private small group travel in Montenegro",

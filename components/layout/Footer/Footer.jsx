@@ -114,8 +114,19 @@ export default function Footer() {
                 className={styles.contactItem}
               >
                 <Phone size={16} />
-                <span>+382 68 118 888</span>
+                <span>+382 66 11 88 88</span>
+                
               </a>
+               <a
+                href="tel:+38268118888"
+                className={styles.contactItem}
+              >
+                <Phone size={16} />
+                <span>+382 68 050 678</span>
+                
+              </a>
+              
+              
 
               <div className={styles.contactItem}>
                 <Building2 size={16} />

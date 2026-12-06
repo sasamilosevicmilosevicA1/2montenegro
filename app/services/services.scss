@@ -1,4 +1,3 @@
-
 .servicesPage {
   --services-navy: #202b49;
   --services-gold: #b99a68;
@@ -284,9 +283,13 @@
 
 .serviceCard {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
   background: #fff;
   border: 1px solid rgba(32, 43, 73, 0.06);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
 
   &:hover {
     transform: translateY(-6px);
@@ -300,6 +303,7 @@
   &__image {
     position: relative;
     height: 255px;
+    flex-shrink: 0;
     overflow: hidden;
     background: #e8e3da;
 
@@ -336,6 +340,9 @@
   }
 
   &__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     padding: 29px 27px 27px;
 
     h3 {
@@ -359,7 +366,7 @@
     ul {
       display: grid;
       gap: 12px;
-      margin: 0;
+      margin: auto 0 0;
       padding: 20px 0;
       border-top: 1px solid var(--services-border);
       list-style: none;
@@ -393,6 +400,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 10px;
+    margin-top: auto;
     padding-top: 19px;
     border-top: 1px solid var(--services-border);
     color: var(--services-navy);
@@ -512,12 +520,6 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 30px;
   }
-}
-
-.servicesProcess__grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 30px;
 }
 
 .processCard {

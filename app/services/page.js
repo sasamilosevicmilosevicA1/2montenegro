@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -10,7 +9,7 @@ import {
   Headphones,
   Hotel,
   Plane,
-  Ship,
+  Bike,
   Sparkles,
   Users,
 } from "lucide-react";
@@ -107,6 +106,21 @@ const services = [
     ],
     image: "/images/Nature&OutdoorAdventures.jpg",
     icon: Sparkles,
+  },
+  {
+    number: "07",
+    title: "Adventure Moto Tour",
+    subtitle: "DISCOVER MONTENEGRO ON TWO WHEELS",
+    description:
+      "Experience the freedom of the open road. Discover Montenegro's spectacular mountain passes, coastal roads and hidden villages through unforgettable motorcycle adventures.",
+    features: [
+      "Scenic mountain road journeys",
+      "Adriatic coastal routes",
+      "Guided motorcycle adventures",
+      "Customised riding experiences",
+    ],
+    image: "/images/moto.jpg",
+    icon: Bike,
   },
 ];
 
@@ -422,7 +436,10 @@ export default function ServicesPage() {
                   <h3>{client.title}</h3>
                   <p>{client.description}</p>
 
-                  <Link href="/contact" aria-label={`Contact us for ${client.title}`}>
+                  <Link
+                    href="/contact"
+                    aria-label={`Contact us for ${client.title}`}
+                  >
                     <ArrowUpRight size={19} />
                   </Link>
                 </article>
