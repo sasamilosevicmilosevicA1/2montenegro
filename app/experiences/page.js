@@ -19,6 +19,10 @@ import {
 
 import "./experiences.scss";
 
+/* ==========================================
+   EXPERIENCE CATEGORIES
+========================================== */
+
 const categories = [
   {
     number: "01",
@@ -115,7 +119,49 @@ const categories = [
     alt: "Corporate events and incentive experiences in Montenegro",
     icon: BriefcaseBusiness,
   },
+  {
+    number: "06",
+    id: "vine-tour",
+    label: "WINE & VINEYARD EXPERIENCES",
+    title: "Wine & Vineyard Experiences",
+    subtitle: "Discover the taste of Montenegro.",
+    description:
+      "Discover Montenegro's wine heritage through scenic vineyards, authentic wineries and private wine tastings. Experience local flavours, traditions and exceptional hospitality.",
+    details: [
+      "Private wine tasting experiences",
+      "Visits to local wineries",
+      "Scenic vineyard tours",
+      "Traditional wine and food pairings",
+      "Discover Montenegro's wine heritage",
+    ],
+    image: "/images/vinetour.jpg",
+    alt: "Wine tasting and vineyard experiences in Montenegro",
+    icon: Gem,
+  },
+  {
+    number: "07",
+    id: "moto-tour",
+    label: "MOTO & OFF-ROAD ADVENTURE",
+    title: "Adventure Moto Tours",
+    subtitle: "Feel the freedom of the open road.",
+    description:
+      "Explore Montenegro on two wheels. Ride through spectacular mountain roads, scenic landscapes and hidden destinations for an unforgettable motorcycle adventure.",
+    details: [
+      "Scenic motorcycle road tours",
+      "Mountain and panoramic routes",
+      "Off-road adventures",
+      "Hidden villages and destinations",
+      "Tailor-made motorcycle experiences",
+    ],
+    image: "/images/moto.jpg",
+    alt: "Adventure motorcycle tours through Montenegro",
+    icon: Compass,
+  },
 ];
+
+/* ==========================================
+   SIGNATURE EXPERIENCES
+========================================== */
 
 const signatureExperiences = [
   {
@@ -172,7 +218,29 @@ const signatureExperiences = [
     image: "/images/MICEIncentives&SpecialEvents.jpg",
     alt: "Special events and incentive programmes in Montenegro",
   },
+  {
+    number: "07",
+    title: "Vine Tour",
+    category: "WINE & VINEYARD EXPERIENCE",
+    description:
+      "Discover Montenegro's wine heritage through scenic vineyards, authentic wineries and private wine tastings. Experience local flavours, traditions and exceptional hospitality.",
+    image: "/images/vinetour.jpg",
+    alt: "Wine tasting and vineyard experience in Montenegro",
+  },
+  {
+    number: "08",
+    title: "Adventure Moto Tour",
+    category: "MOTO & OFF-ROAD ADVENTURE",
+    description:
+      "Explore Montenegro on two wheels. Ride through spectacular mountain roads, scenic landscapes and hidden destinations for an unforgettable adventure.",
+    image: "/images/moto.jpg",
+    alt: "Adventure motorcycle tour through Montenegro",
+  },
 ];
+
+/* ==========================================
+   CLIENT TYPES
+========================================== */
 
 const clientTypes = [
   {
@@ -201,6 +269,10 @@ const clientTypes = [
   },
 ];
 
+/* ==========================================
+   OUR PROCESS
+========================================== */
+
 const process = [
   {
     number: "01",
@@ -219,10 +291,16 @@ const process = [
   },
 ];
 
+/* ==========================================
+   EXPERIENCES PAGE
+========================================== */
+
 export default function ExperiencesPage() {
   return (
     <main className="experiencesPage">
+
       {/* HERO */}
+
       <section className="expHero">
         <div className="expHeroImage">
           <Image
@@ -267,6 +345,7 @@ export default function ExperiencesPage() {
       </section>
 
       {/* INTRODUCTION */}
+
       <section className="expIntro">
         <div className="expSectionLabel">
           <span>01</span>
@@ -316,6 +395,7 @@ export default function ExperiencesPage() {
       </section>
 
       {/* EXPERIENCE CATEGORIES */}
+
       <section
         className="expCategories"
         id="experience-categories"
@@ -328,7 +408,7 @@ export default function ExperiencesPage() {
             </div>
 
             <span className="expSmallEyebrow">
-              FIVE WAYS TO EXPERIENCE MONTENEGRO
+              SEVEN WAYS TO EXPERIENCE MONTENEGRO
             </span>
 
             <h2>
@@ -340,8 +420,9 @@ export default function ExperiencesPage() {
 
           <p>
             Whether you are looking for a peaceful escape, an authentic
-            cultural encounter or an adventure in nature, discover
-            experiences designed to make the most of Montenegro.
+            cultural encounter, a wine discovery or an adventure in
+            nature, discover experiences designed to make the most
+            of Montenegro.
           </p>
         </div>
 
@@ -352,7 +433,9 @@ export default function ExperiencesPage() {
 
             return (
               <article
-                className={`expCategory ${reverse ? "expCategoryReverse" : ""}`}
+                className={`expCategory ${
+                  reverse ? "expCategoryReverse" : ""
+                }`}
                 id={category.id}
                 key={category.number}
               >
@@ -414,6 +497,7 @@ export default function ExperiencesPage() {
       </section>
 
       {/* SIGNATURE EXPERIENCES */}
+
       <section className="expSignature">
         <div className="expSignatureHeader">
           <div>
@@ -434,9 +518,10 @@ export default function ExperiencesPage() {
           </div>
 
           <p>
-            A collection of ideas to inspire your next journey.
-            Each experience can be tailored to your preferences,
-            schedule and group.
+            From coastal escapes and authentic local flavours
+            to vineyard discoveries and thrilling motorcycle
+            adventures, explore Montenegro through experiences
+            designed around your interests, preferences and pace.
           </p>
         </div>
 
@@ -471,7 +556,9 @@ export default function ExperiencesPage() {
                 <p>{experience.description}</p>
 
                 <Link
-                  href={`/contact?experience=${encodeURIComponent(experience.title)}`}
+                  href={`/contact?experience=${encodeURIComponent(
+                    experience.title
+                  )}`}
                   aria-label={`Enquire about ${experience.title}`}
                 >
                   <span>DISCOVER THIS EXPERIENCE</span>
@@ -484,6 +571,7 @@ export default function ExperiencesPage() {
       </section>
 
       {/* FOR EVERY CLIENT */}
+
       <section className="expClients">
         <div className="expClientsImage">
           <Image
@@ -547,6 +635,7 @@ export default function ExperiencesPage() {
       </section>
 
       {/* OUR PROCESS */}
+
       <section className="expProcess">
         <div className="expProcessHeader">
           <div className="expSectionLabel">
@@ -588,6 +677,7 @@ export default function ExperiencesPage() {
       </section>
 
       {/* FINAL CTA */}
+
       <section className="expCta">
         <div className="expCtaImage">
           <Image
@@ -623,6 +713,7 @@ export default function ExperiencesPage() {
           </Link>
         </div>
       </section>
+
     </main>
   );
 }

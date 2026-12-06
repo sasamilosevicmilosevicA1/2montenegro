@@ -47,6 +47,7 @@ const experiences = [
     image: "/images/MICEIncentives&SpecialEvents.jpg",
     alt: "Premium MICE and special events in Montenegro",
   },
+   
 ];
 
 export default function ExperiencesShowcase() {

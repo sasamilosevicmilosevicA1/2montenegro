@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -10,11 +11,16 @@ import {
   Hotel,
   Plane,
   Bike,
+  Wine,
   Sparkles,
   Users,
 } from "lucide-react";
 
 import "./services.scss";
+
+/* ==========================================
+   SERVICES
+========================================== */
 
 const services = [
   {
@@ -109,6 +115,21 @@ const services = [
   },
   {
     number: "07",
+    title: "Vine Tour",
+    subtitle: "DISCOVER THE TASTE OF MONTENEGRO",
+    description:
+      "Discover Montenegro's wine heritage through scenic vineyards, authentic wineries and private wine tastings. Experience local flavours, traditions and exceptional hospitality.",
+    features: [
+      "Private wine tasting experiences",
+      "Visits to local wineries",
+      "Scenic vineyard tours",
+      "Traditional wine and food pairings",
+    ],
+    image: "/images/vinetour.jpg",
+    icon: Wine,
+  },
+  {
+    number: "08",
     title: "Adventure Moto Tour",
     subtitle: "DISCOVER MONTENEGRO ON TWO WHEELS",
     description:
@@ -123,6 +144,10 @@ const services = [
     icon: Bike,
   },
 ];
+
+/* ==========================================
+   OUR PROCESS
+========================================== */
 
 const process = [
   {
@@ -151,6 +176,10 @@ const process = [
   },
 ];
 
+/* ==========================================
+   CLIENT TYPES
+========================================== */
+
 const clientTypes = [
   {
     number: "01",
@@ -175,10 +204,16 @@ const clientTypes = [
   },
 ];
 
+/* ==========================================
+   SERVICES PAGE
+========================================== */
+
 export default function ServicesPage() {
   return (
     <main className="servicesPage">
+
       {/* HERO */}
+
       <section className="servicesHero">
         <Image
           src="/images/serviceshero.jpg"
@@ -221,6 +256,7 @@ export default function ServicesPage() {
       </section>
 
       {/* INTRO */}
+
       <section className="servicesIntro">
         <div className="servicesContainer servicesIntro__grid">
           <div className="servicesIntro__heading">
@@ -255,11 +291,14 @@ export default function ServicesPage() {
       </section>
 
       {/* SERVICES */}
+
       <section className="servicesList" id="our-services">
         <div className="servicesContainer">
+
           <div className="servicesSectionHeading">
             <div>
               <span className="servicesEyebrow">OUR EXPERTISE</span>
+
               <h2>
                 Services Designed
                 <br />
@@ -278,7 +317,10 @@ export default function ServicesPage() {
               const Icon = service.icon;
 
               return (
-                <article className="serviceCard" key={service.number}>
+                <article
+                  className="serviceCard"
+                  key={service.number}
+                >
                   <div className="serviceCard__image">
                     <Image
                       src={service.image}
@@ -315,7 +357,9 @@ export default function ServicesPage() {
                     </ul>
 
                     <Link
-                      href="/contact"
+                      href={`/contact?service=${encodeURIComponent(
+                        service.title
+                      )}`}
                       className="serviceCard__link"
                       aria-label={`Enquire about ${service.title}`}
                     >
@@ -331,6 +375,7 @@ export default function ServicesPage() {
       </section>
 
       {/* FEATURE STRIP */}
+
       <section className="servicesFeature">
         <div className="servicesFeature__image">
           <Image
@@ -361,15 +406,17 @@ export default function ServicesPage() {
           </p>
 
           <Link href="/contact" className="servicesFeature__button">
-            LET'S WORK TOGETHER
+            LET&apos;S WORK TOGETHER
             <ArrowRight size={17} />
           </Link>
         </div>
       </section>
 
       {/* PROCESS */}
+
       <section className="servicesProcess">
         <div className="servicesContainer">
+
           <div className="servicesSectionHeading servicesSectionHeading--center">
             <span className="servicesEyebrow">HOW WE WORK</span>
 
@@ -395,6 +442,7 @@ export default function ServicesPage() {
                 <div className="processCard__line" />
 
                 <h3>{step.title}</h3>
+
                 <p>{step.description}</p>
               </div>
             ))}
@@ -403,11 +451,14 @@ export default function ServicesPage() {
       </section>
 
       {/* CLIENTS */}
+
       <section className="servicesClients">
         <div className="servicesContainer">
+
           <div className="servicesSectionHeading">
             <div>
               <span className="servicesEyebrow">WHO WE WORK WITH</span>
+
               <h2>
                 The Right Partner
                 <br />
@@ -427,13 +478,17 @@ export default function ServicesPage() {
               const Icon = client.icon;
 
               return (
-                <article className="clientCard" key={client.number}>
+                <article
+                  className="clientCard"
+                  key={client.number}
+                >
                   <div className="clientCard__top">
                     <span>{client.number}</span>
                     <Icon size={25} strokeWidth={1.4} />
                   </div>
 
                   <h3>{client.title}</h3>
+
                   <p>{client.description}</p>
 
                   <Link
@@ -450,6 +505,7 @@ export default function ServicesPage() {
       </section>
 
       {/* CTA */}
+
       <section className="servicesCTA">
         <Image
           src="/images/Coastal&AdriaticExperiences.jpg"
@@ -483,6 +539,7 @@ export default function ServicesPage() {
           </Link>
         </div>
       </section>
+
     </main>
   );
 }
