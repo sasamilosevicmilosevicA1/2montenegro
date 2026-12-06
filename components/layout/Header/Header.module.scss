@@ -1,0 +1,470 @@
+
+@use "../../../styles/_variables.scss" as *;
+
+// ========================================
+// HEADER
+// ========================================
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  color: $white;
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.scrolled {
+  background: rgba(9, 27, 41, 0.97);
+  border-color: rgba(213, 173, 105, 0.2);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(14px);
+}
+
+// ========================================
+// HEADER CONTAINER
+// ========================================
+
+.container {
+  width: 100%;
+  max-width: 1600px;
+  height: 100px;
+  margin: 0 auto;
+  padding: 0 5%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+// ========================================
+// LOGO
+// ========================================
+
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  text-decoration: none;
+}
+
+.logoImage {
+  display: block;
+  width: 190px;
+  height: auto;
+  max-height: 65px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+// ========================================
+// DESKTOP NAVIGATION
+// ========================================
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2vw, 32px);
+}
+
+.navLink {
+  position: relative;
+  padding: 12px 0;
+
+  color: rgba(255, 255, 255, 0.9);
+
+  font-family: $font-body;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+
+  transition: color 0.3s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 5px;
+
+    width: 0;
+    height: 1px;
+
+    background: $gold;
+
+    transition: width 0.3s ease;
+  }
+
+  &:hover {
+    color: $gold;
+
+    &::after {
+      width: 100%;
+    }
+  }
+}
+
+// ========================================
+// CONTACT BUTTON
+// ========================================
+
+.headerCta {
+  min-height: 44px;
+  padding: 0 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  flex-shrink: 0;
+
+  color: $navy-dark;
+  background: $gold;
+
+  border: 1px solid $gold;
+  border-radius: 50px;
+
+  font-family: $font-body;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+
+  &:hover {
+    background: $gold-light;
+    border-color: $gold-light;
+    transform: translateY(-2px);
+  }
+
+  svg {
+    transition: transform 0.3s ease;
+  }
+
+  &:hover svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+// ========================================
+// MOBILE BUTTON
+// ========================================
+
+.menuToggle {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px;
+
+  color: $white;
+  background: transparent;
+
+  border: none;
+  cursor: pointer;
+  z-index: 1002;
+}
+
+// ========================================
+// MOBILE NAVIGATION
+// ========================================
+
+.mobileNav {
+  display: none;
+}
+
+// ========================================
+// RESPONSIVE
+// ========================================
+
+@media (max-width: 1150px) {
+  .container {
+    padding: 0 30px;
+    gap: 20px;
+  }
+
+  .desktopNav {
+    gap: 15px;
+  }
+
+  .navLink {
+    font-size: 10px;
+  }
+
+  .logoImage {
+    width: 165px;
+  }
+
+  .headerCta {
+    padding: 0 20px;
+    font-size: 9px;
+  }
+}
+
+// ========================================
+// TABLET & MOBILE
+// ========================================
+
+@media (max-width: 950px) {
+  .container {
+    height: 82px;
+    padding: 0 25px;
+  }
+
+  .desktopNav,
+  .headerCta {
+    display: none;
+  }
+
+  .logoImage {
+    width: 165px;
+    max-height: 55px;
+  }
+
+  .menuToggle {
+    display: flex;
+  }
+
+  .mobileNav {
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    // Spušten sadržaj mobilnog menija
+    padding: 145px 8% 40px;
+
+    background: $navy-dark;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-15px);
+
+    transition:
+      opacity 0.35s ease,
+      visibility 0.35s ease,
+      transform 0.35s ease;
+
+    nav {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  }
+
+  .mobileNavOpen {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .mobileNavLink {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 19px 0;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+
+    color: $white;
+
+    font-family: $font-heading;
+    font-size: clamp(25px, 5vw, 36px);
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+
+    > svg {
+      margin-left: auto;
+      color: $gold;
+    }
+
+    &:hover {
+      color: $gold;
+    }
+  }
+
+  .mobileIndex {
+    color: $gold;
+
+    font-family: $font-body;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .mobileLabel {
+    flex: 1;
+  }
+
+  // MOBILE CONTACT BUTTON
+
+  .mobileCta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 35px;
+    padding: 17px 25px;
+
+    color: $navy-dark;
+    background: $gold;
+
+    border: 1px solid $gold;
+    border-radius: 50px;
+
+    font-family: $font-body;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+
+    text-decoration: none;
+
+    transition:
+      background 0.3s ease,
+      transform 0.3s ease;
+
+    &:hover {
+      background: $gold-light;
+      transform: translateY(-2px);
+    }
+  }
+
+  // COMPANY INFORMATION
+
+  .companyInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    width: 100%;
+    max-width: 600px;
+    margin: 45px auto 0;
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+
+    h3 {
+      margin: 0 0 5px;
+
+      color: $gold;
+
+      font-family: $font-heading;
+      font-size: 19px;
+      font-weight: 500;
+    }
+
+    a,
+    p {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      margin: 0;
+
+      color: rgba(255, 255, 255, 0.7);
+
+      font-family: $font-body;
+      font-size: 12px;
+
+      text-decoration: none;
+    }
+
+    svg {
+      flex-shrink: 0;
+      color: $gold;
+    }
+
+    a:hover {
+      color: $gold;
+    }
+  }
+
+  .mobileFooter {
+    margin-top: auto;
+    padding-top: 30px;
+
+    color: rgba(255, 255, 255, 0.5);
+
+    font-family: $font-body;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-align: center;
+  }
+}
+
+// ========================================
+// SMALL MOBILE
+// ========================================
+
+@media (max-width: 480px) {
+  .container {
+    height: 74px;
+    padding: 0 20px;
+  }
+
+  .logoImage {
+    width: 145px;
+    max-height: 48px;
+  }
+
+  .mobileNav {
+    padding-right: 7%;
+    padding-left: 7%;
+
+    // Malo niža pozicija na manjim telefonima
+    padding-top: 115px;
+  }
+
+  .mobileNavLink {
+    padding: 16px 0;
+    font-size: 27px;
+  }
+
+  .companyInfo {
+    margin-top: 30px;
+  }
+}
+
+// ========================================
+// ACCESSIBILITY
+// ========================================
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .navLink,
+  .headerCta,
+  .mobileNav,
+  .mobileNavLink,
+  .mobileCta {
+    transition: none;
+  }
+}

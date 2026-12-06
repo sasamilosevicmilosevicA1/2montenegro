@@ -1,0 +1,68 @@
+
+.marquee {
+  width: 100%;
+  height: 54px;
+  background: #202e50;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marqueeMove 35s linear infinite;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+  padding: 0 35px;
+
+  span:first-child {
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    white-space: nowrap;
+  }
+}
+
+.star {
+  color: #d9b66f;
+  font-size: 17px;
+}
+
+@keyframes marqueeMove {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .marquee {
+    height: 45px;
+  }
+
+  .item {
+    gap: 25px;
+    padding: 0 22px;
+
+    span:first-child {
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+  }
+}

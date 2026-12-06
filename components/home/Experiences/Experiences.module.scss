@@ -1,0 +1,436 @@
+
+.experiences {
+  position: relative;
+  width: 100%;
+  padding: 100px 0 115px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+// INTRO
+
+.intro {
+  max-width: 760px;
+  margin: 0 auto 65px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #b58b50;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+.eyebrowLine {
+  width: 30px;
+  height: 1px;
+  background: #b58b50;
+}
+
+.title {
+  color: #202b49;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 4.5vw, 58px);
+  line-height: 1.13;
+  font-weight: 400;
+  letter-spacing: -1.5px;
+  margin: 0 0 23px;
+
+  span {
+    color: #b58b50;
+    font-style: italic;
+  }
+}
+
+.description {
+  max-width: 590px;
+  color: #777;
+  font-size: 14px;
+  line-height: 1.95;
+  margin: 0 0 30px;
+}
+
+.mainButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  padding: 15px 27px;
+  border: 1px solid #b58b50;
+  border-radius: 50px;
+  color: #202b49;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: all 0.35s ease;
+
+  svg {
+    transition: transform 0.35s ease;
+  }
+
+  &:hover {
+    background: #202b49;
+    border-color: #202b49;
+    color: #fff;
+
+    svg {
+      transform: translateX(5px);
+    }
+  }
+}
+
+// GRID
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+// CARD
+
+.card {
+  position: relative;
+  display: block;
+  height: 365px;
+  overflow: hidden;
+  background: #202b49;
+  border-radius: 3px;
+  text-decoration: none;
+  isolation: isolate;
+
+  &:hover {
+    .cardImage {
+      transform: scale(1.08);
+    }
+
+    .cardOverlay {
+      background: rgba(18, 29, 48, 0.84);
+    }
+
+    .cardContent {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cardArrow {
+      background: #b58b50;
+    }
+
+    .cardLine {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.cardImage {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  z-index: -2;
+}
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 30, 48, 0.15) 0%,
+    rgba(20, 30, 48, 0.08) 35%,
+    rgba(20, 30, 48, 0.82) 100%
+  );
+  transition: background 0.5s ease;
+}
+
+// TOP
+
+.cardTop {
+  position: absolute;
+  top: 23px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.number {
+  color: rgba(255, 255, 255, 0.9);
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.iconCircle {
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e3bf82;
+  backdrop-filter: blur(5px);
+}
+
+// TEXT OVER IMAGE
+
+.cardContent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 30px 25px 35px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  z-index: 1;
+}
+
+.cardText {
+  width: 100%;
+
+  .cardLabel {
+    display: block;
+    color: #d5b477;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 13px;
+  }
+
+  h3 {
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    line-height: 1.2;
+    font-weight: 400;
+    margin: 0 0 15px;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 12px;
+    line-height: 1.85;
+    font-weight: 300;
+    margin: 0 0 20px;
+  }
+}
+
+.discover {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #e0bd82;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+
+  svg {
+    transition: transform 0.3s ease;
+  }
+
+  .card:hover & svg {
+    transform: translateX(5px);
+  }
+}
+
+.cardLine {
+  position: absolute;
+  left: 25px;
+  bottom: 0;
+  width: calc(100% - 50px);
+  height: 2px;
+  background: #c6a166;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+  z-index: 2;
+}
+
+// TABLET
+
+@media (max-width: 1050px) {
+  .experiences {
+    padding: 85px 0 90px;
+  }
+
+  .grid {
+    gap: 15px;
+  }
+
+  .card {
+    height: 320px;
+  }
+
+  .cardContent {
+    padding: 25px 18px 28px;
+  }
+
+  .cardText {
+    h3 {
+      font-size: 22px;
+    }
+
+    p {
+      font-size: 11px;
+      line-height: 1.7;
+    }
+  }
+}
+
+// MOBILE
+
+@media (max-width: 768px) {
+  .experiences {
+    padding: 75px 0 80px;
+  }
+
+  .container {
+    padding: 0 5%;
+  }
+
+  .intro {
+    margin-bottom: 42px;
+  }
+
+  .title {
+    font-size: 42px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .card {
+    height: 350px;
+  }
+
+  // Always display descriptions on touch screens
+  .cardContent {
+    opacity: 1;
+    transform: translateY(0);
+    padding: 20px 15px 25px;
+  }
+
+  .cardOverlay {
+    background: linear-gradient(
+      180deg,
+      rgba(20, 30, 48, 0.15) 0%,
+      rgba(20, 30, 48, 0.45) 35%,
+      rgba(20, 30, 48, 0.88) 100%
+    );
+  }
+
+  .cardText {
+    h3 {
+      font-size: 20px;
+    }
+
+    p {
+      font-size: 11px;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+  }
+
+  .cardTop {
+    left: 15px;
+    right: 15px;
+    top: 15px;
+  }
+
+  .iconCircle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cardLine {
+    left: 15px;
+    width: calc(100% - 30px);
+    transform: scaleX(1);
+  }
+}
+
+// SMALL MOBILE
+
+@media (max-width: 480px) {
+  .experiences {
+    padding: 65px 0 70px;
+  }
+
+  .title {
+    font-size: 35px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .card {
+    height: 340px;
+  }
+
+  .cardContent {
+    padding: 25px 22px 30px;
+  }
+
+  .cardText {
+    h3 {
+      font-size: 25px;
+    }
+
+    p {
+      font-size: 12px;
+      line-height: 1.8;
+    }
+  }
+}
+
+// ACCESSIBILITY
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cardImage,
+  .cardOverlay,
+  .cardContent,
+  .cardLine,
+  .mainButton,
+  .mainButton svg {
+    transition: none;
+  }
+}

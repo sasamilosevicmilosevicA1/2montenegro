@@ -1,0 +1,305 @@
+
+.testimonials {
+  position: relative;
+  width: 100%;
+  min-height: 175px;
+  padding: 25px 0;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #f5f2e9;
+}
+
+/* BACKGROUND IMAGE */
+
+.backgroundImage {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      #f5f2e9 0%,
+      #f5f2e9 28%,
+      rgba(245, 242, 233, 0.96) 38%,
+      rgba(245, 242, 233, 0.65) 53%,
+      rgba(245, 242, 233, 0.12) 72%,
+      rgba(245, 242, 233, 0.02) 100%
+    ),
+    url("https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=2000&q=90");
+
+  background-size: cover;
+  background-position: center 48%;
+  background-repeat: no-repeat;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+  position: relative;
+
+  width: calc(100% - 30px);
+  max-width: 2000px;
+
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 35% 65%;
+
+  align-items: center;
+}
+
+/* LEFT INTRO */
+
+.intro {
+  position: relative;
+  z-index: 2;
+  padding-left: 25px;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+
+  color: #b69a60;
+
+  font-family: var(--font-body), sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.4;
+}
+
+.title {
+  margin: 0;
+
+  color: #102638;
+
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.reviewsLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  margin-top: 12px;
+
+  color: #ae9259;
+
+  font-family: var(--font-body), sans-serif;
+  font-size: 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  transition: color 0.3s ease;
+}
+
+.reviewsLink:hover {
+  color: #102638;
+}
+
+/* RIGHT TESTIMONIAL */
+
+.sliderWrapper {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+
+  padding-left: 0;
+}
+
+.swiper {
+  width: 100%;
+  height: 125px;
+  overflow: hidden;
+}
+
+.swiper :global(.swiper-wrapper) {
+  height: 100%;
+}
+
+.swiper :global(.swiper-slide) {
+  height: 100%;
+}
+
+.slide {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.quoteIcon {
+  flex-shrink: 0;
+  margin-bottom: 2px;
+
+  color: #d4bd8c;
+}
+
+.quote {
+  max-width: 560px;
+
+  margin: 0;
+
+  color: #30383b;
+
+  font-family: var(--font-heading), Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+/* CLIENT */
+
+.client {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 11px;
+}
+
+.avatar {
+  display: block;
+
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+
+  object-fit: cover;
+  object-position: center;
+
+  border: 1px solid rgba(182, 154, 96, 0.55);
+  border-radius: 50%;
+}
+
+.clientInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.clientName {
+  color: #102638;
+
+  font-family: var(--font-body), sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.clientCountry {
+  color: #737b7d;
+
+  font-family: var(--font-body), sans-serif;
+  font-size: 9px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .testimonials {
+    min-height: 165px;
+  }
+
+  .container {
+    width: calc(100% - 30px);
+    grid-template-columns: 36% 64%;
+  }
+
+  .intro {
+    padding-left: 10px;
+  }
+
+  .title {
+    font-size: 25px;
+  }
+
+  .quote {
+    font-size: 13px;
+  }
+
+  .backgroundImage {
+    background-position: center;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .testimonials {
+    min-height: 0;
+    padding: 35px 0 30px;
+  }
+
+  .container {
+    width: calc(100% - 30px);
+    grid-template-columns: 1fr;
+    row-gap: 22px;
+  }
+
+  .intro {
+    padding-left: 0;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .sliderWrapper {
+    padding-left: 0;
+  }
+
+  .swiper {
+    height: 140px;
+  }
+
+  .quote {
+    max-width: 100%;
+    font-size: 14px;
+  }
+
+  .backgroundImage {
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(245, 242, 233, 0.96) 0%,
+        rgba(245, 242, 233, 0.88) 55%,
+        rgba(245, 242, 233, 0.5) 100%
+      ),
+      url("https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=85");
+
+    background-position: center;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 400px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .title {
+    font-size: 25px;
+  }
+
+  .swiper {
+    height: 150px;
+  }
+
+  .quote {
+    font-size: 13px;
+  }
+}

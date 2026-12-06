@@ -1,0 +1,622 @@
+
+@use "../../../styles/_variables.scss" as *;
+
+// ============================================
+// THE TRAVEL TWITCH — HERO SECTION
+// Cinematic Luxury Travel Design
+// ============================================
+
+
+// --------------------------------------------
+// HERO WRAPPER
+// --------------------------------------------
+
+.hero {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  overflow: hidden;
+
+  color: $white;
+  background: $navy-dark;
+
+  box-shadow: inset 0 -80px 120px rgba(5, 19, 31, 0.18);
+}
+
+
+// --------------------------------------------
+// BACKGROUND IMAGE
+// --------------------------------------------
+
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background-image: url("/images/background02.jpg");
+  background-size: cover;
+  background-position: center 52%;
+  background-repeat: no-repeat;
+
+  transform: scale(1.04);
+
+  animation: heroImageReveal 2s ease-out forwards;
+
+  will-change: transform;
+}
+
+
+// --------------------------------------------
+// CINEMATIC OVERLAY
+// --------------------------------------------
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 19, 31, 0.88) 0%,
+      rgba(5, 19, 31, 0.76) 22%,
+      rgba(5, 19, 31, 0.48) 45%,
+      rgba(5, 19, 31, 0.12) 75%,
+      rgba(5, 19, 31, 0.08) 100%
+    ),
+
+    linear-gradient(
+      0deg,
+      rgba(5, 19, 31, 0.78) 0%,
+      rgba(5, 19, 31, 0.32) 18%,
+      transparent 48%
+    ),
+
+    linear-gradient(
+      180deg,
+      rgba(5, 19, 31, 0.48) 0%,
+      transparent 28%
+    ),
+
+    radial-gradient(
+      ellipse at center,
+      transparent 35%,
+      rgba(5, 19, 31, 0.25) 100%
+    );
+}
+
+
+// --------------------------------------------
+// MAIN CONTAINER
+// --------------------------------------------
+
+.container {
+  position: relative;
+
+  width: 100%;
+  max-width: 1600px;
+
+  min-height: 100vh;
+  min-height: 100svh;
+
+  margin: 0 auto;
+  padding: 170px 8% 55px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+
+// --------------------------------------------
+// CONTENT
+// --------------------------------------------
+
+.content {
+  position: relative;
+  z-index: 2;
+
+  max-width: 850px;
+
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.16);
+
+  animation: contentReveal 1s 0.2s both;
+}
+
+
+// --------------------------------------------
+// EYEBROW
+// --------------------------------------------
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  margin-bottom: 30px;
+
+  color: $gold;
+
+  font-family: $font-body;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.eyebrowLine {
+  display: block;
+
+  width: 42px;
+  height: 1px;
+
+  background: $gold;
+}
+
+
+// --------------------------------------------
+// MAIN TITLE
+// --------------------------------------------
+
+.title {
+  margin: 0;
+
+  color: $white;
+
+  font-family: $font-heading;
+  font-size: clamp(65px, 8vw, 112px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -2px;
+
+  text-shadow: 0 4px 35px rgba(0, 0, 0, 0.18);
+
+  span {
+    color: $gold;
+    font-style: italic;
+    font-weight: 400;
+  }
+}
+
+
+// --------------------------------------------
+// DESCRIPTION
+// --------------------------------------------
+
+.description {
+  max-width: 510px;
+
+  margin-top: 28px;
+
+  color: rgba(255, 255, 255, 0.82);
+
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0.2px;
+
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+
+// --------------------------------------------
+// ACTION BUTTONS
+// PREMIUM PILL DESIGN
+// --------------------------------------------
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  margin-top: 42px;
+}
+
+// Shared button design
+
+.primaryButton,
+.secondaryButton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-width: 158px;
+  height: 54px;
+  padding: 0 28px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 100px;
+
+  font-family: $font-body;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  transition:
+    color 0.4s ease,
+    background 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s ease;
+
+  svg {
+    flex-shrink: 0;
+    transition: transform 0.4s ease;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  }
+}
+
+
+// Primary — Gold filled
+
+.primaryButton {
+  color: $navy-dark;
+  background: $gold;
+  border-color: $gold;
+
+  svg {
+    color: $navy-dark;
+  }
+
+  &:hover {
+    color: $navy-dark;
+    background: $gold-light;
+    border-color: $gold-light;
+
+    svg {
+      transform: translateX(5px);
+    }
+  }
+}
+
+
+// Secondary — Elegant glass outline
+
+.secondaryButton {
+  color: $white;
+  background: rgba(255, 255, 255, 0.06);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  &:hover {
+    color: $navy-dark;
+    background: $white;
+    border-color: $white;
+  }
+}
+
+
+// Keyboard accessibility
+
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible {
+  outline: 2px solid $gold;
+  outline-offset: 5px;
+}
+
+
+// --------------------------------------------
+// BOTTOM INFORMATION
+// --------------------------------------------
+
+.bottom {
+  position: absolute;
+
+  left: 8%;
+  right: 8%;
+  bottom: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  animation: contentReveal 1s 0.7s both;
+}
+
+
+// Location information
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: rgba(255, 255, 255, 0.75);
+
+  font-family: $font-body;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.locationDot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: $gold;
+}
+
+.locationDivider {
+  color: $gold;
+}
+
+
+// Scroll indicator
+
+.scroll {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: rgba(255, 255, 255, 0.75);
+
+  font-family: $font-body;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+
+  svg {
+    color: $gold;
+
+    animation: scrollDown 1.8s infinite;
+  }
+}
+
+
+// Edition information
+
+.edition {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: rgba(255, 255, 255, 0.75);
+
+  font-family: $font-body;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+
+  span:first-child {
+    color: $gold;
+    font-size: 12px;
+  }
+}
+
+.editionLine {
+  display: block;
+
+  width: 35px;
+  height: 1px;
+
+  background: $gold;
+}
+
+
+// --------------------------------------------
+// ANIMATIONS
+// --------------------------------------------
+
+@keyframes heroImageReveal {
+  from {
+    transform: scale(1.1);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes contentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollDown {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+
+// --------------------------------------------
+// TABLET RESPONSIVE
+// --------------------------------------------
+
+@media (max-width: 950px) {
+  .container {
+    padding: 150px 7% 100px;
+  }
+
+  .bottom {
+    left: 7%;
+    right: 7%;
+  }
+
+  .title {
+    font-size: clamp(65px, 10vw, 90px);
+  }
+}
+
+
+// --------------------------------------------
+// MOBILE RESPONSIVE
+// --------------------------------------------
+
+@media (max-width: 600px) {
+  .background {
+    background-position: 58% center;
+  }
+
+  .overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(5, 19, 31, 0.78) 0%,
+        rgba(5, 19, 31, 0.48) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(5, 19, 31, 0.78) 0%,
+        transparent 65%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(5, 19, 31, 0.4) 0%,
+        transparent 35%
+      );
+  }
+
+  .container {
+    min-height: 100svh;
+
+    padding: 145px 24px 145px;
+  }
+
+  .content {
+    max-width: 100%;
+  }
+
+  .eyebrow {
+    gap: 10px;
+
+    margin-bottom: 25px;
+
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .eyebrowLine {
+    width: 28px;
+  }
+
+  .title {
+    font-size: clamp(53px, 12vw, 75px);
+
+    letter-spacing: -1px;
+    line-height: 1.02;
+  }
+
+  .description {
+    max-width: 390px;
+
+    margin-top: 22px;
+
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 30px;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    min-width: 0;
+    height: 49px;
+    padding: 0 20px;
+
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  .bottom {
+    left: 24px;
+    right: 24px;
+    bottom: 25px;
+  }
+
+  .location {
+    flex-wrap: wrap;
+    gap: 8px;
+
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .scroll,
+  .edition {
+    display: none;
+  }
+}
+
+
+// --------------------------------------------
+// SMALL MOBILE
+// --------------------------------------------
+
+@media (max-width: 380px) {
+  .title {
+    font-size: 49px;
+  }
+
+  .location {
+    font-size: 7px;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    padding: 0 15px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}
+
+
+// --------------------------------------------
+// REDUCED MOTION ACCESSIBILITY
+// --------------------------------------------
+
+@media (prefers-reduced-motion: reduce) {
+  .background,
+  .content,
+  .bottom,
+  .scroll svg {
+    animation: none;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    transition: none;
+  }
+}

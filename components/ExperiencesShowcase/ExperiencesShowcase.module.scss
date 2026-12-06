@@ -1,0 +1,636 @@
+
+/* ==========================================
+   2MONTENEGRO
+   SIGNATURE EXPERIENCES
+   Luxury Editorial Design
+========================================== */
+
+.experiences {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 115px 0 90px;
+  overflow: hidden;
+  background: #f8f8f6;
+  color: #102332;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: min(1320px, calc(100% - 100px));
+  margin: 0 auto;
+}
+
+/* ==========================================
+   BACKGROUND
+========================================== */
+
+.backgroundDecoration {
+  position: absolute;
+  top: -380px;
+  right: -300px;
+  width: 850px;
+  height: 850px;
+  border: 1px solid rgba(190, 151, 91, 0.10);
+  border-radius: 50%;
+  pointer-events: none;
+
+  &::before,
+  &::after {
+    position: absolute;
+    content: "";
+    border: 1px solid rgba(190, 151, 91, 0.08);
+    border-radius: 50%;
+  }
+
+  &::before {
+    inset: 65px;
+  }
+
+  &::after {
+    inset: 135px;
+  }
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.heading {
+  max-width: 790px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+
+  color: #b68d50;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.eyebrowLine {
+  width: 34px;
+  height: 1px;
+  background: #bd985f;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin: 0;
+
+  color: #102332;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(52px, 5.5vw, 76px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -2.5px;
+
+  span {
+    color: #b8955c;
+    font-style: italic;
+    font-weight: 400;
+  }
+}
+
+.description {
+  max-width: 590px;
+  margin: 24px auto 0;
+
+  color: #77818a;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 2;
+  letter-spacing: 0.15px;
+}
+
+/* ==========================================
+   GRID
+========================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, 330px);
+  gap: 20px;
+}
+
+/* ==========================================
+   CARD
+========================================== */
+
+.card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #e5e2dc;
+
+  &:hover {
+    .image {
+      transform: scale(1.075);
+    }
+
+    .imageOverlay {
+      background: linear-gradient(
+        180deg,
+        rgba(8, 23, 35, 0.08) 0%,
+        rgba(8, 23, 35, 0.12) 35%,
+        rgba(8, 23, 35, 0.82) 100%
+      );
+    }
+
+    .discoverIcon {
+      color: #102332;
+      background: #d1b17d;
+      transform: rotate(45deg);
+    }
+
+    .imageText {
+      transform: translateY(-5px);
+    }
+  }
+}
+
+.featured {
+  grid-row: span 2;
+
+  .imageSubtitle {
+    font-size: 12px;
+  }
+
+  .imageText h3 {
+    font-size: clamp(25px, 2.6vw, 37px);
+  }
+
+  .discoverIcon {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* ==========================================
+   IMAGE
+========================================== */
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #dedbd4;
+}
+
+.image {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+
+  transition:
+    transform 1.2s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    180deg,
+    rgba(8, 23, 35, 0.25) 0%,
+    rgba(8, 23, 35, 0.02) 30%,
+    rgba(8, 23, 35, 0.12) 55%,
+    rgba(8, 23, 35, 0.82) 100%
+  );
+
+  transition: background 0.5s ease;
+}
+
+/* ==========================================
+   IMAGE TOP
+========================================== */
+
+.imageTop {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  right: 22px;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 35px;
+  height: 35px;
+
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1px;
+
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.collection {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 1.7px;
+}
+
+/* ==========================================
+   IMAGE CONTENT
+========================================== */
+
+.imageContent {
+  position: absolute;
+  right: 23px;
+  bottom: 23px;
+  left: 23px;
+  z-index: 2;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.imageText {
+  min-width: 0;
+
+  transition: transform 0.45s ease;
+}
+
+.imageSubtitle {
+  display: block;
+  margin-bottom: 9px;
+
+  color: #d4b783;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.imageText h3 {
+  margin: 0;
+
+  color: #ffffff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(16px, 1.45vw, 21px);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.3px;
+}
+
+.discoverIcon {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 43px;
+  height: 43px;
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+
+  transition:
+    background 0.4s ease,
+    color 0.4s ease,
+    transform 0.4s ease;
+
+  backdrop-filter: blur(8px);
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+
+  margin-top: 55px;
+
+  p {
+    margin: 0;
+
+    color: #92999d;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+
+    span {
+      color: #b38e56;
+    }
+  }
+}
+
+.footerDecoration {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  span {
+    display: block;
+    width: 3px;
+    height: 3px;
+    border: 1px solid #bd985f;
+    border-radius: 50%;
+  }
+
+  span:nth-child(2) {
+    width: 20px;
+    height: 1px;
+    border: none;
+    border-radius: 0;
+    background: #bd985f;
+  }
+}
+
+/* ==========================================
+   LARGE DESKTOP
+========================================== */
+
+@media (min-width: 1500px) {
+  .container {
+    width: min(1380px, calc(100% - 140px));
+  }
+
+  .grid {
+    grid-template-rows: repeat(2, 370px);
+    gap: 23px;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1050px) {
+  .experiences {
+    padding: 90px 0 75px;
+  }
+
+  .container {
+    width: calc(100% - 60px);
+  }
+
+  .heading {
+    margin-bottom: 48px;
+  }
+
+  .grid {
+    grid-template-rows: repeat(2, 290px);
+    gap: 14px;
+  }
+
+  .imageTop {
+    top: 15px;
+    left: 15px;
+    right: 15px;
+  }
+
+  .imageContent {
+    right: 15px;
+    bottom: 18px;
+    left: 15px;
+  }
+
+  .collection {
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+
+  .imageText h3 {
+    font-size: 17px;
+  }
+
+  .featured .imageText h3 {
+    font-size: 28px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+  .experiences {
+    padding: 75px 0 65px;
+  }
+
+  .container {
+    width: calc(100% - 36px);
+  }
+
+  .heading {
+    margin-bottom: 38px;
+  }
+
+  .eyebrow {
+    gap: 10px;
+    font-size: 7px;
+    letter-spacing: 1.8px;
+  }
+
+  .eyebrowLine {
+    width: 20px;
+  }
+
+  .title {
+    font-size: clamp(43px, 9vw, 59px);
+    letter-spacing: -1.8px;
+  }
+
+  .description {
+    max-width: 470px;
+    margin-top: 18px;
+    font-size: 12px;
+    line-height: 1.85;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 14px;
+  }
+
+  .card {
+    height: 265px;
+  }
+
+  .featured {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    height: 390px;
+  }
+
+  .featured .imageText h3 {
+    font-size: 32px;
+  }
+
+  .featured .imageSubtitle {
+    font-size: 11px;
+  }
+
+  .imageTop {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+  }
+
+  .imageContent {
+    right: 13px;
+    bottom: 15px;
+    left: 13px;
+    gap: 7px;
+  }
+
+  .imageSubtitle {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+
+  .imageText h3 {
+    font-size: 15px;
+  }
+
+  .discoverIcon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .discoverIcon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .footer {
+    margin-top: 38px;
+    gap: 12px;
+
+    p {
+      font-size: 7px;
+      letter-spacing: 1.5px;
+      text-align: center;
+    }
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 420px) {
+  .experiences {
+    padding: 60px 0 50px;
+  }
+
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .heading {
+    margin-bottom: 30px;
+  }
+
+  .title {
+    font-size: 42px;
+  }
+
+  .description {
+    font-size: 11px;
+  }
+
+  .grid {
+    gap: 11px;
+  }
+
+  .card {
+    height: 225px;
+  }
+
+  .featured {
+    height: 310px;
+  }
+
+  .featured .imageText h3 {
+    font-size: 27px;
+  }
+
+  .imageText h3 {
+    font-size: 13px;
+  }
+
+  .imageSubtitle {
+    font-size: 8px;
+  }
+
+  .collection {
+    font-size: 5px;
+  }
+
+  .number {
+    width: 29px;
+    height: 29px;
+    font-size: 8px;
+  }
+
+  .discoverIcon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .footer {
+    gap: 8px;
+
+    p {
+      font-size: 6px;
+      letter-spacing: 1px;
+    }
+  }
+
+  .footerDecoration span:nth-child(2) {
+    width: 12px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .imageOverlay,
+  .discoverIcon,
+  .imageText {
+    transition: none !important;
+  }
+}

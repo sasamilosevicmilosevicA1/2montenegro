@@ -1,0 +1,231 @@
+
+@use "../../../styles/_variables.scss" as *;
+
+// ============================================
+// THE TRAVEL TWITCH — BRAND VALUE BAR
+// ============================================
+
+.insuranceBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 100px;
+  overflow: hidden;
+  background: #202b49;
+  border-top: 1px solid rgba(217, 182, 111, 0.2);
+  border-bottom: 1px solid rgba(217, 182, 111, 0.2);
+}
+
+// ============================================
+// CONTAINER
+// ============================================
+
+.container {
+  width: min(1440px, calc(100% - 90px));
+  min-height: 100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+// ============================================
+// INTRO
+// ============================================
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.eyebrow {
+  color: $gold;
+  font-family: $font-body;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  white-space: nowrap;
+}
+
+.highlight {
+  color: #ffffff;
+  font-family: $font-body;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  white-space: nowrap;
+}
+
+// ============================================
+// ITEMS
+// ============================================
+
+.items {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 25px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.95);
+  font-family: $font-body;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: $gold;
+  }
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: $gold;
+}
+
+// ============================================
+// TABLET
+// ============================================
+
+@media (max-width: 1150px) {
+  .container {
+    width: calc(100% - 50px);
+    gap: 22px;
+  }
+
+  .items {
+    gap: 16px;
+  }
+
+  .item {
+    font-size: 9px;
+    gap: 8px;
+    letter-spacing: 0.8px;
+  }
+
+  .highlight {
+    font-size: 10px;
+  }
+}
+
+// ============================================
+// MOBILE
+// ============================================
+
+@media (max-width: 768px) {
+  .insuranceBar {
+    min-height: 90px;
+    padding: 18px 0;
+  }
+
+  .container {
+    width: 100%;
+    min-height: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 24px;
+    padding: 0 22px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .intro {
+    flex-shrink: 0;
+    gap: 7px;
+  }
+
+  .eyebrow {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .highlight {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .items {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 24px;
+    width: max-content;
+  }
+
+  .item {
+    flex-shrink: 0;
+    font-size: 10px;
+    letter-spacing: 1px;
+    gap: 10px;
+  }
+
+  .dot {
+    width: 5px;
+    height: 5px;
+  }
+}
+
+// ============================================
+// SMALL MOBILE
+// ============================================
+
+@media (max-width: 420px) {
+  .insuranceBar {
+    min-height: 85px;
+  }
+
+  .container {
+    gap: 20px;
+    padding: 0 16px;
+  }
+
+  .eyebrow {
+    font-size: 7px;
+  }
+
+  .highlight {
+    font-size: 9px;
+  }
+
+  .items {
+    gap: 20px;
+  }
+
+  .item {
+    font-size: 9px;
+    letter-spacing: 0.8px;
+  }
+}
+
+// ============================================
+// REDUCED MOTION
+// ============================================
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}

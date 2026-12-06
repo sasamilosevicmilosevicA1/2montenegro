@@ -1,0 +1,1350 @@
+
+@use "../../styles/_variables.scss" as *;
+
+// ============================================
+// 2MONTENEGRO — ABOUT PAGE
+// Premium Editorial DMC Design
+// ============================================
+
+.about {
+  --navy: #202b49;
+  --navy-deep: #172239;
+  --gold: #c7a36d;
+  --gold-light: #ddc49d;
+  --cream: #f7f5f0;
+  --white: #ffffff;
+  --text: #626977;
+
+  width: 100%;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--navy);
+}
+
+// ============================================
+// SHARED
+// ============================================
+
+.smallEyebrow {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.8px;
+  line-height: 1.5;
+}
+
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 48px;
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+
+  span:first-child {
+    color: var(--gold);
+  }
+
+  span:last-child {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    &::before {
+      display: block;
+      width: 38px;
+      height: 1px;
+      background: var(--gold);
+      content: "";
+    }
+  }
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(199, 163, 109, 0.75);
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  text-decoration: none;
+  transition:
+    color 0.3s ease,
+    gap 0.3s ease,
+    border-color 0.3s ease;
+
+  svg {
+    color: var(--gold);
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    gap: 20px;
+    color: var(--gold);
+
+    svg {
+      transform: translate(3px, -3px);
+    }
+  }
+}
+
+// ============================================
+// HERO
+// ============================================
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 690px;
+  height: min(790px, 88vh);
+  padding: 150px 8% 100px;
+  overflow: hidden;
+  background: var(--navy-deep);
+  color: var(--white);
+}
+
+.heroImage,
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+}
+
+.heroImage {
+  z-index: 0;
+
+  img {
+    object-fit: cover;
+    object-position: center 55%;
+    animation: heroReveal 1.2s ease both;
+  }
+}
+
+.heroOverlay {
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15, 26, 44, 0.86) 0%,
+      rgba(15, 26, 44, 0.58) 48%,
+      rgba(15, 26, 44, 0.12) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(15, 26, 44, 0.4),
+      transparent 45%
+    );
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 900px;
+  margin: 0;
+  text-align: left;
+  transform: translateY(-25px);
+
+  h1 {
+    margin: 25px 0 27px;
+    color: var(--white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(55px, 6.4vw, 86px);
+    font-weight: 400;
+    letter-spacing: -2.8px;
+    line-height: 1.08;
+
+    em {
+      color: var(--gold-light);
+      font-weight: 400;
+    }
+  }
+
+  > p {
+    max-width: 510px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 15px;
+    line-height: 1.9;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+
+  > span {
+    width: 34px;
+    height: 1px;
+    background: var(--gold);
+  }
+}
+
+.heroButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 37px;
+  padding: 16px 20px;
+  border: 1px solid rgba(221, 196, 157, 0.7);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+
+  svg {
+    color: var(--gold-light);
+    transition: color 0.3s ease;
+  }
+
+  &:hover {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--navy);
+
+    svg {
+      color: var(--navy);
+    }
+  }
+}
+
+.heroBottom {
+  position: absolute;
+  z-index: 2;
+  right: 8%;
+  bottom: 34px;
+  left: 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.heroScroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+
+  span {
+    display: block;
+    width: 42px;
+    height: 1px;
+    background: var(--gold);
+  }
+}
+
+// ============================================
+// INTRODUCTION
+// ============================================
+
+.intro {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 125px 9% 135px;
+}
+
+.introGrid {
+  display: grid;
+  grid-template-columns: 1fr 0.82fr;
+  gap: 12%;
+  align-items: start;
+}
+
+.introHeading {
+  h2 {
+    margin: 0;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(40px, 4.7vw, 65px);
+    font-weight: 400;
+    letter-spacing: -1.8px;
+    line-height: 1.15;
+
+    em {
+      color: var(--gold);
+      font-weight: 400;
+    }
+  }
+}
+
+.introText {
+  padding-top: 37px;
+
+  p {
+    margin: 0 0 19px;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.95;
+  }
+
+  .introLead {
+    margin-bottom: 25px;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    line-height: 1.65;
+  }
+
+  .textLink {
+    margin-top: 16px;
+  }
+}
+
+// ============================================
+// STORY
+// ============================================
+
+.story {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 650px;
+  background: var(--cream);
+}
+
+.storyImage {
+  position: relative;
+  min-height: 650px;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.9s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.035);
+  }
+}
+
+.imageCaption {
+  position: absolute;
+  right: 28px;
+  bottom: 27px;
+  padding: 12px 15px;
+  background: rgba(23, 34, 57, 0.75);
+  color: var(--white);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.7px;
+}
+
+.storyContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 100px clamp(45px, 8vw, 125px);
+
+  h2 {
+    margin: 0 0 27px;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(40px, 4.2vw, 58px);
+    font-weight: 400;
+    letter-spacing: -1.6px;
+    line-height: 1.14;
+
+    em {
+      color: var(--gold);
+      font-weight: 400;
+    }
+  }
+
+  p {
+    max-width: 470px;
+    margin: 0 0 17px;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.95;
+  }
+
+  .textLink {
+    margin-top: 22px;
+  }
+}
+
+.goldLine {
+  width: 48px;
+  height: 1px;
+  margin-bottom: 25px;
+  background: var(--gold);
+}
+
+// ============================================
+// PHILOSOPHY
+// ============================================
+
+.philosophy {
+  padding: 125px 9% 135px;
+  background: var(--white);
+}
+
+.philosophyInner {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.philosophyHeading {
+  max-width: 720px;
+  margin-bottom: 65px;
+
+  h2 {
+    margin: 0 0 23px;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 5vw, 67px);
+    font-weight: 400;
+    letter-spacing: -2px;
+    line-height: 1.13;
+
+    em {
+      color: var(--gold);
+      font-weight: 400;
+    }
+  }
+
+  > p {
+    max-width: 560px;
+    margin: 0;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #e8e5df;
+  border-bottom: 1px solid #e8e5df;
+}
+
+.valueCard {
+  min-height: 265px;
+  padding: 32px 35px 35px 0;
+
+  & + & {
+    padding-left: 35px;
+    border-left: 1px solid #e8e5df;
+  }
+
+  &:last-child {
+    padding-right: 0;
+  }
+
+  h3 {
+    margin: 35px 0 13px;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 400;
+  }
+
+  > p {
+    max-width: 330px;
+    margin: 0;
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.9;
+  }
+}
+
+.valueTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--gold);
+
+  > span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+}
+
+// ============================================
+// MONTENEGRO
+// ============================================
+
+.montenegro {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 7%;
+  align-items: center;
+  padding: 120px 9% 135px;
+  background: var(--cream);
+}
+
+.montenegroContent {
+  max-width: 490px;
+
+  h2 {
+    margin: 0 0 25px;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(39px, 4.3vw, 59px);
+    font-weight: 400;
+    letter-spacing: -1.7px;
+    line-height: 1.13;
+
+    em {
+      color: var(--gold);
+      font-weight: 400;
+    }
+  }
+
+  > p {
+    margin: 0 0 25px;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.95;
+  }
+
+  .textLink {
+    margin-top: 25px;
+  }
+}
+
+.destinationList {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid #dedbd4;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #dedbd4;
+    color: var(--navy);
+    font-size: 12px;
+    transition: color 0.25s ease;
+
+    svg {
+      color: var(--gold);
+    }
+
+    &:hover {
+      color: var(--gold);
+    }
+  }
+}
+
+.montenegroImages {
+  position: relative;
+  min-height: 590px;
+  padding: 0 0 65px 55px;
+}
+
+.montenegroMainImage {
+  position: relative;
+  width: 100%;
+  height: 525px;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.035);
+  }
+}
+
+.montenegroSmallImage {
+  position: absolute;
+  right: -25px;
+  bottom: 0;
+  width: 42%;
+  height: 225px;
+  border: 9px solid var(--cream);
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.imageNumber {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px 18px;
+  background: var(--white);
+  color: var(--navy);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+// ============================================
+// APPROACH
+// ============================================
+
+.approach {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 650px;
+  background: var(--white);
+}
+
+.approachImage {
+  position: relative;
+  min-height: 650px;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.9s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.035);
+  }
+}
+
+.approachContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 100px clamp(45px, 8vw, 120px);
+
+  h2 {
+    margin: 0 0 25px;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 4.4vw, 60px);
+    font-weight: 400;
+    letter-spacing: -1.8px;
+    line-height: 1.13;
+
+    em {
+      color: var(--gold);
+      font-weight: 400;
+    }
+  }
+
+  > p {
+    max-width: 460px;
+    margin: 0 0 30px;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.95;
+  }
+
+  > .textLink {
+    margin-top: 28px;
+  }
+}
+
+.approachPoints {
+  width: 100%;
+  max-width: 490px;
+  border-top: 1px solid #e8e5df;
+
+  > div {
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    gap: 15px;
+    padding: 19px 0;
+    border-bottom: 1px solid #e8e5df;
+
+    > span {
+      padding-top: 3px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    p {
+      margin: 0;
+      color: var(--text);
+      font-size: 12px;
+      line-height: 1.85;
+    }
+
+    strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 400;
+    }
+  }
+}
+
+// ============================================
+// CLOSING
+// ============================================
+
+.closing {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 590px;
+  padding: 100px 8%;
+  overflow: hidden;
+  background: var(--navy-deep);
+  color: var(--white);
+  text-align: center;
+}
+
+.closingImage,
+.closingOverlay {
+  position: absolute;
+  inset: 0;
+}
+
+.closingImage {
+  z-index: 0;
+
+  img {
+    object-fit: cover;
+    object-position: center 55%;
+    transition: transform 1s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.025);
+  }
+}
+
+.closingOverlay {
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15, 26, 44, 0.77),
+      rgba(15, 26, 44, 0.57),
+      rgba(15, 26, 44, 0.77)
+    ),
+    linear-gradient(
+      0deg,
+      rgba(15, 26, 44, 0.4),
+      rgba(15, 26, 44, 0.15)
+    );
+}
+
+.closingContent {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+
+  .eyebrow {
+    justify-content: center;
+    margin-bottom: 25px;
+
+    svg {
+      color: var(--gold-light);
+    }
+  }
+
+  h2 {
+    margin: 0 0 25px;
+    color: var(--white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(45px, 6vw, 76px);
+    font-weight: 400;
+    letter-spacing: -2.5px;
+    line-height: 1.1;
+
+    em {
+      color: var(--gold-light);
+      font-weight: 400;
+    }
+  }
+
+  > p {
+    max-width: 520px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+}
+
+.closingButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 35px;
+  padding: 17px 23px;
+  border: 1px solid rgba(221, 196, 157, 0.8);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+
+  svg {
+    color: var(--gold-light);
+    transition: color 0.3s ease;
+  }
+
+  &:hover {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--navy);
+
+    svg {
+      color: var(--navy);
+    }
+  }
+}
+
+// ============================================
+// ANIMATIONS
+// ============================================
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// ============================================
+// TABLET
+// ============================================
+
+@media (max-width: 1100px) {
+  .hero {
+    min-height: 650px;
+  }
+
+  .heroContent {
+    max-width: 780px;
+
+    h1 {
+      font-size: clamp(52px, 6.5vw, 72px);
+    }
+  }
+
+  .intro {
+    padding: 100px 7%;
+  }
+
+  .introGrid {
+    gap: 8%;
+  }
+
+  .storyContent,
+  .approachContent {
+    padding: 75px 45px;
+  }
+
+  .montenegro {
+    gap: 5%;
+    padding: 100px 7%;
+  }
+
+  .montenegroImages {
+    min-height: 510px;
+  }
+
+  .montenegroMainImage {
+    height: 445px;
+  }
+
+  .montenegroSmallImage {
+    height: 190px;
+  }
+
+  .philosophy {
+    padding: 100px 7%;
+  }
+
+  .valueCard {
+    padding-right: 22px;
+
+    & + & {
+      padding-left: 22px;
+    }
+  }
+}
+
+// ============================================
+// MOBILE / TABLET
+// ============================================
+
+@media (max-width: 768px) {
+  // HERO
+
+  .hero {
+    min-height: 650px;
+    height: 85vh;
+    padding: 100px 7%;
+  }
+
+  .heroImage img {
+    object-position: 60% center;
+  }
+
+  .heroOverlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(15, 26, 44, 0.85) 0%,
+        rgba(15, 26, 44, 0.62) 65%,
+        rgba(15, 26, 44, 0.3) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(15, 26, 44, 0.5),
+        transparent 55%
+      );
+  }
+
+  .heroContent {
+    max-width: 100%;
+    transform: translateY(-10px);
+
+    h1 {
+      font-size: clamp(43px, 8vw, 62px);
+      letter-spacing: -1.8px;
+      line-height: 1.12;
+    }
+
+    > p {
+      max-width: 440px;
+      font-size: 14px;
+    }
+  }
+
+  .heroBottom {
+    right: 7%;
+    bottom: 25px;
+    left: 7%;
+    font-size: 8px;
+    letter-spacing: 1.3px;
+  }
+
+  // INTRO
+
+  .intro {
+    padding: 85px 7% 95px;
+  }
+
+  .introGrid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .introHeading h2 {
+    font-size: clamp(40px, 7vw, 58px);
+  }
+
+  .introText {
+    padding-top: 0;
+
+    .introLead {
+      font-size: 19px;
+    }
+  }
+
+  // STORY
+
+  .story {
+    grid-template-columns: 1fr;
+  }
+
+  .storyImage {
+    min-height: 480px;
+  }
+
+  .storyContent {
+    padding: 80px 7%;
+  }
+
+  .storyContent h2 {
+    font-size: clamp(40px, 7vw, 56px);
+  }
+
+  // PHILOSOPHY
+
+  .philosophy {
+    padding: 85px 7% 95px;
+  }
+
+  .philosophyHeading {
+    margin-bottom: 45px;
+
+    h2 {
+      font-size: clamp(40px, 7vw, 58px);
+    }
+  }
+
+  .valuesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .valueCard {
+    min-height: auto;
+    padding: 28px 0 32px;
+
+    & + & {
+      padding-left: 0;
+      border-top: 1px solid #e8e5df;
+      border-left: 0;
+    }
+
+    &:last-child {
+      padding-right: 0;
+    }
+
+    h3 {
+      margin-top: 24px;
+    }
+
+    > p {
+      max-width: 480px;
+    }
+  }
+
+  // MONTENEGRO
+
+  .montenegro {
+    grid-template-columns: 1fr;
+    gap: 55px;
+    padding: 85px 7% 100px;
+  }
+
+  .montenegroContent {
+    max-width: 600px;
+
+    h2 {
+      font-size: clamp(40px, 7vw, 58px);
+    }
+  }
+
+  .montenegroImages {
+    min-height: 490px;
+    margin-right: 15px;
+    padding-left: 35px;
+  }
+
+  .montenegroMainImage {
+    height: 430px;
+  }
+
+  .montenegroSmallImage {
+    right: -15px;
+    width: 43%;
+    height: 180px;
+  }
+
+  // APPROACH
+
+  .approach {
+    grid-template-columns: 1fr;
+  }
+
+  .approachImage {
+    min-height: 470px;
+  }
+
+  .approachContent {
+    padding: 80px 7%;
+  }
+
+  .approachContent h2 {
+    font-size: clamp(42px, 7vw, 58px);
+  }
+
+  // CLOSING
+
+  .closing {
+    min-height: 530px;
+    padding: 85px 7%;
+  }
+
+  .closingContent h2 {
+    font-size: clamp(43px, 7vw, 65px);
+  }
+}
+
+// ============================================
+// SMALL MOBILE
+// ============================================
+
+@media (max-width: 480px) {
+  // HERO
+
+  .hero {
+    min-height: 620px;
+    height: 82vh;
+    padding: 40px 7%;
+  }
+
+  .heroContent {
+    transform: translateY(-10px);
+
+    h1 {
+      font-size: 43px;
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+    }
+
+    > p {
+      max-width: 100%;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .heroButton {
+    margin-top: 28px;
+    padding: 14px 16px;
+  }
+
+  .heroBottom {
+    font-size: 7px;
+    letter-spacing: 1px;
+
+    .heroScroll {
+      display: none;
+    }
+  }
+
+  // INTRO
+
+  .intro {
+    padding: 75px 7% 85px;
+  }
+
+  .sectionLabel {
+    margin-bottom: 35px;
+    font-size: 9px;
+  }
+
+  .introHeading h2 {
+    font-size: 40px;
+    letter-spacing: -1.3px;
+  }
+
+  .introText {
+    p {
+      font-size: 13px;
+    }
+
+    .introLead {
+      font-size: 18px;
+    }
+  }
+
+  // STORY
+
+  .storyImage {
+    min-height: 360px;
+  }
+
+  .imageCaption {
+    right: 15px;
+    bottom: 15px;
+    padding: 10px;
+    font-size: 8px;
+  }
+
+  .storyContent {
+    padding: 70px 7%;
+
+    h2 {
+      font-size: 40px;
+    }
+
+    p {
+      font-size: 12px;
+    }
+  }
+
+  // PHILOSOPHY
+
+  .philosophy {
+    padding: 75px 7% 85px;
+  }
+
+  .philosophyHeading {
+    h2 {
+      font-size: 40px;
+      letter-spacing: -1.4px;
+    }
+
+    > p {
+      font-size: 13px;
+    }
+  }
+
+  .valueCard {
+    h3 {
+      font-size: 22px;
+    }
+  }
+
+  // MONTENEGRO
+
+  .montenegro {
+    padding: 75px 7% 85px;
+    gap: 40px;
+  }
+
+  .montenegroContent {
+    h2 {
+      font-size: 39px;
+    }
+
+    > p {
+      font-size: 12px;
+    }
+  }
+
+  .montenegroImages {
+    min-height: 360px;
+    margin-right: 8px;
+    padding-left: 25px;
+    padding-bottom: 45px;
+  }
+
+  .montenegroMainImage {
+    height: 315px;
+  }
+
+  .montenegroSmallImage {
+    right: -8px;
+    width: 45%;
+    height: 135px;
+    border-width: 6px;
+  }
+
+  .imageNumber {
+    top: 15px;
+    padding: 11px 12px;
+    font-size: 8px;
+  }
+
+  // APPROACH
+
+  .approachImage {
+    min-height: 350px;
+  }
+
+  .approachContent {
+    padding: 70px 7%;
+
+    h2 {
+      font-size: 42px;
+    }
+
+    > p {
+      font-size: 12px;
+    }
+  }
+
+  .approachPoints {
+    > div {
+      grid-template-columns: 30px 1fr;
+      gap: 10px;
+
+      p {
+        font-size: 11px;
+      }
+
+      strong {
+        font-size: 17px;
+      }
+    }
+  }
+
+  // CLOSING
+
+  .closing {
+    min-height: 490px;
+    padding: 75px 7%;
+  }
+
+  .closingContent {
+    .eyebrow {
+      font-size: 8px;
+      letter-spacing: 1.5px;
+    }
+
+    h2 {
+      font-size: 43px;
+      letter-spacing: -1.5px;
+    }
+
+    > p {
+      font-size: 12px;
+    }
+  }
+
+  .closingButton {
+    margin-top: 28px;
+    padding: 15px 18px;
+  }
+}
+
+// ============================================
+// REDUCED MOTION
+// ============================================
+
+@media (prefers-reduced-motion: reduce) {
+  .about *,
+  .about *::before,
+  .about *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

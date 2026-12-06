@@ -1,0 +1,413 @@
+
+@use "../../../styles/_variables.scss" as *;
+
+// ============================================
+// 2MONTENEGRO — DESTINATIONS SECTION
+// Discover the Adriatic
+// ============================================
+
+.destinations {
+  position: relative;
+
+  width: 100%;
+
+  padding: 24px 0 28px;
+
+  background: #f5f2eb;
+  overflow: hidden;
+}
+
+// ============================================
+// CONTAINER
+// ============================================
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+
+  margin: 0 auto;
+  padding: 0 4.5%;
+}
+
+// ============================================
+// SECTION HEADER
+// ============================================
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  margin-bottom: 16px;
+}
+
+.headingContent {
+  display: flex;
+  flex-direction: column;
+}
+
+// ============================================
+// EYEBROW
+// ============================================
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 6px;
+
+  color: $gold;
+
+  font-family: $font-body;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.eyebrowLine {
+  width: 25px;
+  height: 1px;
+
+  background: $gold;
+}
+
+// ============================================
+// TITLE
+// ============================================
+
+.title {
+  margin: 0;
+
+  color: $navy-dark;
+
+  font-family: $font-heading;
+  font-size: clamp(29px, 3vw, 38px);
+  font-weight: 400;
+
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+}
+
+// ============================================
+// VIEW ALL LINK
+// ============================================
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-bottom: 7px;
+
+  color: $gold;
+
+  font-family: $font-body;
+  font-size: 10px;
+  font-weight: 500;
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  transition:
+    color 0.3s ease,
+    gap 0.3s ease;
+
+  svg {
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    color: $navy-dark;
+    gap: 10px;
+
+    svg {
+      transform: translateX(3px);
+    }
+  }
+}
+
+// ============================================
+// DESTINATION GRID
+// ============================================
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+// ============================================
+// DESTINATION CARD
+// ============================================
+
+.card {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 155px;
+
+  overflow: hidden;
+  border-radius: 5px;
+
+  background: $navy-dark;
+
+  isolation: isolate;
+
+  &:hover {
+    .cardImage {
+      transform: scale(1.07);
+    }
+
+    .arrowCircle {
+      color: $navy-dark;
+      background: $gold;
+      border-color: $gold;
+
+      transform: rotate(45deg);
+    }
+
+    .overlay {
+      opacity: 1;
+    }
+  }
+}
+
+// ============================================
+// CARD IMAGE
+// ============================================
+
+.cardImage {
+  z-index: -2;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.8s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+// ============================================
+// IMAGE OVERLAY
+// ============================================
+
+.overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  background: linear-gradient(
+    180deg,
+    rgba(7, 24, 37, 0.02) 15%,
+    rgba(7, 24, 37, 0.12) 45%,
+    rgba(7, 24, 37, 0.82) 100%
+  );
+
+  opacity: 0.95;
+
+  transition: opacity 0.4s ease;
+}
+
+// ============================================
+// CARD CONTENT
+// ============================================
+
+.cardContent {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  padding: 12px 13px;
+
+  z-index: 1;
+}
+
+// ============================================
+// CARD TEXT
+// ============================================
+
+.cardText {
+  h3 {
+    margin: 0 0 3px;
+
+    color: #fff;
+
+    font-family: $font-heading;
+    font-size: 16px;
+    font-weight: 400;
+
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.88);
+
+    font-family: $font-body;
+    font-size: 9px;
+    font-weight: 400;
+
+    letter-spacing: 0.1px;
+  }
+}
+
+// ============================================
+// ARROW CIRCLE
+// ============================================
+
+.arrowCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 27px;
+  height: 27px;
+
+  margin-bottom: 1px;
+
+  color: #fff;
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+
+  background: transparent;
+
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+// ============================================
+// TABLET
+// ============================================
+
+@media (max-width: 1050px) {
+  .container {
+    padding: 0 4%;
+  }
+
+  .card {
+    height: 145px;
+  }
+
+  .cardText {
+    h3 {
+      font-size: 15px;
+    }
+
+    p {
+      font-size: 8px;
+    }
+  }
+}
+
+// ============================================
+// MOBILE
+// ============================================
+
+@media (max-width: 768px) {
+  .destinations {
+    padding: 45px 0;
+  }
+
+  .container {
+    padding: 0 22px;
+  }
+
+  .header {
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .viewAll {
+    margin-top: 28px;
+    white-space: nowrap;
+    font-size: 9px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .card {
+    height: 220px;
+  }
+
+  .cardContent {
+    padding: 17px;
+  }
+
+  .cardText {
+    h3 {
+      font-size: 21px;
+    }
+
+    p {
+      font-size: 10px;
+    }
+  }
+
+  .arrowCircle {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+// ============================================
+// SMALL MOBILE
+// ============================================
+
+@media (max-width: 420px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .viewAll {
+    margin-top: 8px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .card {
+    height: 195px;
+  }
+}
+
+// ============================================
+// REDUCED MOTION
+// ============================================
+
+@media (prefers-reduced-motion: reduce) {
+  .cardImage,
+  .overlay,
+  .arrowCircle,
+  .viewAll,
+  .viewAll svg {
+    transition: none;
+  }
+}

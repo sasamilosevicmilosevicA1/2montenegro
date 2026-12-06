@@ -1,0 +1,549 @@
+
+.section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 120px 5.5% 90px;
+  overflow: hidden;
+  background: #102638;
+  color: #fff;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.heading {
+  display: grid;
+  grid-template-columns: 1.15fr 0.65fr;
+  align-items: end;
+  gap: 90px;
+  margin-bottom: 75px;
+}
+
+.headingLeft {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 29px;
+
+  color: #c7a36d;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.eyebrowLine {
+  width: 38px;
+  height: 1px;
+  background: #c7a36d;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  margin: 0;
+
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(43px, 5vw, 70px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -2px;
+
+  span {
+    color: #c7a36d;
+    font-style: italic;
+    font-weight: 400;
+  }
+}
+
+.headingRight {
+  max-width: 405px;
+  padding-bottom: 7px;
+
+  p {
+    margin: 0;
+    color: #b8c3ca;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 2.1;
+    letter-spacing: 0.15px;
+  }
+}
+
+.headingDetail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+
+  color: #c7a36d;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 2px;
+
+  span {
+    width: 27px;
+    height: 1px;
+    background: #c7a36d;
+  }
+}
+
+/* ==========================================
+   BENEFITS GRID
+========================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 355px;
+  padding: 31px 27px 25px;
+
+  overflow: hidden;
+
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+
+  transition:
+    background 0.45s ease,
+    transform 0.45s ease;
+
+  &:first-child {
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    content: "";
+    background: #c7a36d;
+
+    transition: width 0.45s ease;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.035);
+
+    &::before {
+      width: 100%;
+    }
+
+    .iconWrap {
+      background: #c7a36d;
+      border-color: #c7a36d;
+      transform: translateY(-4px);
+    }
+
+    .icon {
+      color: #102638;
+    }
+
+    .arrowWrap {
+      background: #c7a36d;
+      border-color: #c7a36d;
+    }
+
+    .arrow {
+      color: #102638;
+      transform: translate(2px, -2px);
+    }
+
+    .cardDecoration {
+      opacity: 0.055;
+      transform: translateY(-8px);
+    }
+
+    .cardDetail {
+      color: #d7b783;
+    }
+  }
+}
+
+/* ==========================================
+   CARD TOP
+========================================== */
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 57px;
+}
+
+.number {
+  color: #c7a36d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 53px;
+  height: 53px;
+
+  border: 1px solid rgba(199, 163, 109, 0.38);
+  border-radius: 2px;
+
+  background: rgba(199, 163, 109, 0.035);
+
+  transition: all 0.4s ease;
+}
+
+.icon {
+  color: #c7a36d;
+  transition: color 0.4s ease;
+}
+
+/* ==========================================
+   CARD CONTENT
+========================================== */
+
+.cardContent {
+  position: relative;
+  z-index: 1;
+
+  h3 {
+    max-width: 240px;
+    margin: 0 0 17px;
+
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(19px, 1.65vw, 24px);
+    font-weight: 400;
+    line-height: 1.28;
+    letter-spacing: -0.3px;
+  }
+
+  p {
+    max-width: 280px;
+    margin: 0;
+
+    color: #aebdc6;
+    font-size: 11.5px;
+    font-weight: 300;
+    line-height: 2;
+    letter-spacing: 0.1px;
+  }
+}
+
+/* ==========================================
+   CARD BOTTOM
+========================================== */
+
+.cardBottom {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  margin-top: auto;
+  padding-top: 27px;
+}
+
+.cardDetail {
+  color: #899ba7;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 1.35px;
+
+  transition: color 0.4s ease;
+}
+
+.arrowWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 35px;
+  height: 35px;
+
+  border: 1px solid rgba(199, 163, 109, 0.4);
+  border-radius: 2px;
+
+  transition: all 0.4s ease;
+}
+
+.arrow {
+  color: #c7a36d;
+  transition: all 0.35s ease;
+}
+
+/* ==========================================
+   BACKGROUND NUMBER
+========================================== */
+
+.cardDecoration {
+  position: absolute;
+  right: 12px;
+  bottom: 38px;
+
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 112px;
+  font-weight: 400;
+  line-height: 1;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: all 0.5s ease;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 23px;
+
+  margin-top: 55px;
+}
+
+.footerLeft,
+.footerRight {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  color: #c7a36d;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 2.3px;
+}
+
+.footerLine {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: rgba(199, 163, 109, 0.5);
+}
+
+.footerArrow {
+  color: #fff;
+  opacity: 0.65;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1100px) {
+  .section {
+    padding: 95px 4% 80px;
+  }
+
+  .heading {
+    gap: 45px;
+    margin-bottom: 55px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    min-height: 320px;
+
+    &:nth-child(3) {
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    &:nth-child(n + 3) {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+  }
+
+  .cardContent h3 {
+    font-size: 24px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 650px) {
+  .section {
+    padding: 75px 6% 60px;
+  }
+
+  .heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+    margin-bottom: 40px;
+  }
+
+  .eyebrow {
+    gap: 10px;
+    margin-bottom: 23px;
+    font-size: 7px;
+    letter-spacing: 2px;
+  }
+
+  .eyebrowLine {
+    width: 25px;
+  }
+
+  .title {
+    font-size: clamp(39px, 9vw, 53px);
+    letter-spacing: -1.5px;
+  }
+
+  .headingRight {
+    max-width: 100%;
+
+    p {
+      font-size: 12px;
+      line-height: 1.95;
+    }
+  }
+
+  .headingDetail {
+    margin-top: 18px;
+    font-size: 7px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 275px;
+    padding: 25px 23px 22px;
+
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+
+    &:nth-child(n + 2) {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+  }
+
+  .cardTop {
+    margin-bottom: 38px;
+  }
+
+  .iconWrap {
+    width: 47px;
+    height: 47px;
+  }
+
+  .cardContent {
+    h3 {
+      font-size: 23px;
+    }
+
+    p {
+      max-width: 380px;
+      font-size: 12px;
+    }
+  }
+
+  .cardBottom {
+    padding-top: 22px;
+  }
+
+  .footer {
+    gap: 12px;
+    margin-top: 38px;
+  }
+
+  .footerLeft,
+  .footerRight {
+    gap: 7px;
+    font-size: 6px;
+    letter-spacing: 1.3px;
+  }
+
+  .footerLine {
+    width: 16px;
+  }
+
+  .footerArrow {
+    width: 16px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+  .section {
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .title {
+    font-size: 37px;
+  }
+
+  .card {
+    min-height: 290px;
+  }
+
+  .cardDetail {
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card::before,
+  .iconWrap,
+  .icon,
+  .arrowWrap,
+  .arrow,
+  .cardDecoration,
+  .cardDetail {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,1324 @@
+
+@use "../../styles/_variables.scss" as *;
+
+// ============================================
+// 2MONTENEGRO — EXPERIENCES
+// Premium Editorial DMC Design
+// ============================================
+
+.experiencesPage {
+  --navy: #202b49;
+  --navy-deep: #172239;
+  --gold: #c7a36d;
+  --gold-light: #ddc49d;
+  --cream: #f7f5f0;
+  --white: #ffffff;
+  --text: #687080;
+
+  width: 100%;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--navy);
+}
+
+// ============================================
+// SHARED ELEMENTS
+// ============================================
+
+.expSmallEyebrow {
+  display: inline-block;
+  margin-bottom: 19px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  line-height: 1.7;
+}
+
+.expSectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 38px;
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  span:first-child {
+    color: var(--gold);
+  }
+
+  span:last-child {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    &::before {
+      width: 35px;
+      height: 1px;
+      background: var(--gold);
+      content: "";
+    }
+  }
+}
+
+.expEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+
+  > span {
+    display: block;
+    width: 34px;
+    height: 1px;
+    background: var(--gold);
+  }
+}
+
+// ============================================
+// HERO
+// ============================================
+
+.expHero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 690px;
+  height: min(790px, 88vh);
+  padding: 100px 8%;
+  overflow: hidden;
+  background: var(--navy-deep);
+  color: var(--white);
+}
+
+.expHeroImage,
+.expHeroOverlay {
+  position: absolute;
+  inset: 0;
+}
+
+.expHeroImage {
+  z-index: 0;
+
+  img {
+    object-fit: cover;
+    object-position: center 55%;
+    animation: expHeroReveal 1.2s ease both;
+  }
+}
+
+.expHeroOverlay {
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15, 26, 44, 0.86) 0%,
+      rgba(15, 26, 44, 0.58) 48%,
+      rgba(15, 26, 44, 0.12) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(15, 26, 44, 0.4),
+      transparent 48%
+    );
+}
+
+.expHeroContent {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  h1 {
+    margin: 25px 0;
+    color: var(--white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(58px, 7.6vw, 104px);
+    font-weight: 400;
+    letter-spacing: -3px;
+    line-height: 1.02;
+
+    em {
+      color: var(--gold-light);
+      font-weight: 400;
+    }
+  }
+
+  > p {
+    max-width: 550px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.83);
+    font-size: 14px;
+    line-height: 1.95;
+  }
+}
+
+.expHeroButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 38px;
+  padding: 17px 21px;
+  border: 1px solid rgba(221, 196, 157, 0.8);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+
+  svg {
+    color: var(--gold-light);
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    border-color: var(--gold-light);
+    background: var(--gold-light);
+    color: var(--navy);
+
+    svg {
+      color: var(--navy);
+      transform: translateY(3px);
+    }
+  }
+}
+
+.expHeroBottom {
+  position: absolute;
+  z-index: 2;
+  right: 8%;
+  bottom: 32px;
+  left: 8%;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+}
+
+// ============================================
+// INTRODUCTION
+// ============================================
+
+.expIntro {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 120px 9% 125px;
+}
+
+.expIntroGrid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.8fr;
+  gap: 12%;
+  align-items: start;
+}
+
+.expIntroHeading {
+  h2 {
+    margin: 0;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(43px, 5vw, 68px);
+    font-weight: 400;
+    letter-spacing: -2px;
+    line-height: 1.13;
+
+    em {
+      color: var(--gold);
+      font-weight: 400;
+    }
+  }
+}
+
+.expIntroText {
+  padding-top: 28px;
+
+  p {
+    margin: 0 0 18px;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.95;
+  }
+
+  .expIntroLead {
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    line-height: 1.65;
+  }
+}
+
+.expTextLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 19px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--gold);
+  color: var(--navy);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  transition:
+    color 0.3s ease,
+    gap 0.3s ease;
+
+  svg {
+    color: var(--gold);
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    gap: 19px;
+    color: var(--gold);
+
+    svg {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+// ============================================
+// EXPERIENCE CATEGORIES
+// ============================================
+
+.expCategories {
+  padding: 120px 9% 130px;
+  background: var(--cream);
+}
+
+.expCategoriesHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 60px;
+  max-width: 1250px;
+  margin: 0 auto 75px;
+
+  h2 {
+    margin: 0;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(44px, 5vw, 68px);
+    font-weight: 400;
+    letter-spacing: -2px;
+    line-height: 1.1;
+
+    em {
+      color: var(--gold);
+      font-weight: 400;
+    }
+  }
+
+  > p {
+    max-width: 390px;
+    margin: 0 0 7px;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.9;
+  }
+}
+
+.expCategoryList {
+  display: flex;
+  flex-direction: column;
+  gap: 75px;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.expCategory {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  min-height: 490px;
+  background: var(--white);
+  box-shadow: 0 12px 45px rgba(32, 43, 73, 0.035);
+
+  &:hover {
+    .expCategoryImage img {
+      transform: scale(1.045);
+    }
+  }
+}
+
+.expCategoryReverse {
+  grid-template-columns: 0.92fr 1.08fr;
+
+  .expCategoryImage {
+    order: 2;
+  }
+
+  .expCategoryContent {
+    order: 1;
+  }
+}
+
+.expCategoryImage {
+  position: relative;
+  min-height: 490px;
+  overflow: hidden;
+  background: #dedbd4;
+
+  img {
+    object-fit: cover;
+    transition: transform 0.9s ease;
+  }
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      0deg,
+      rgba(16, 27, 45, 0.48),
+      transparent 48%
+    );
+    content: "";
+    pointer-events: none;
+  }
+}
+
+.expCategoryImageNumber {
+  position: absolute;
+  z-index: 1;
+  top: 25px;
+  left: 27px;
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.expCategoryImageCaption {
+  position: absolute;
+  z-index: 1;
+  right: 27px;
+  bottom: 25px;
+  left: 27px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.expCategoryContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 55px clamp(35px, 5vw, 72px);
+
+  .expSmallEyebrow {
+    margin-bottom: 15px;
+  }
+
+  h3 {
+    margin: 0;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 3.2vw, 43px);
+    font-weight: 400;
+    letter-spacing: -1px;
+    line-height: 1.15;
+  }
+
+  h4 {
+    margin: 13px 0 18px;
+    color: var(--gold);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 400;
+  }
+}
+
+.expCategoryIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 26px;
+  border: 1px solid #e9e2d6;
+  color: var(--gold);
+}
+
+.expCategoryDescription {
+  max-width: 470px;
+  margin: 0 0 21px;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.expCategoryDetails {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 15px;
+  width: 100%;
+  margin: 0;
+  padding: 19px 0;
+  border-top: 1px solid #eeeae3;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--text);
+    font-size: 10px;
+    line-height: 1.6;
+
+    svg {
+      flex: 0 0 auto;
+      margin-top: 2px;
+      color: var(--gold);
+    }
+  }
+}
+
+.expCategoryContent .expTextLink {
+  margin-top: 12px;
+}
+
+// ============================================
+// SIGNATURE EXPERIENCES
+// ============================================
+
+.expSignature {
+  padding: 125px 9% 135px;
+  background: var(--white);
+}
+
+.expSignatureHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 60px;
+  max-width: 1250px;
+  margin: 0 auto 60px;
+
+  h2 {
+    margin: 0;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(45px, 5vw, 67px);
+    font-weight: 400;
+    letter-spacing: -2px;
+    line-height: 1.08;
+
+    em {
+      color: var(--gold);
+      font-weight: 400;
+    }
+  }
+
+  > p {
+    max-width: 390px;
+    margin: 0 0 7px;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.9;
+  }
+}
+
+.expSignatureGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px 25px;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.expSignatureCard {
+  min-width: 0;
+  background: var(--white);
+
+  &:hover {
+    .expSignatureImage img {
+      transform: scale(1.05);
+    }
+
+    .expSignatureCardContent > a {
+      gap: 16px;
+      color: var(--gold);
+    }
+  }
+}
+
+.expSignatureImage {
+  position: relative;
+  height: 275px;
+  overflow: hidden;
+  background: #dedbd4;
+
+  img {
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+}
+
+.expSignatureImageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(16, 27, 45, 0.65),
+    transparent 50%
+  );
+}
+
+.expSignatureNumber {
+  position: absolute;
+  z-index: 1;
+  top: 19px;
+  left: 20px;
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.expSignatureCategory {
+  position: absolute;
+  z-index: 1;
+  bottom: 19px;
+  left: 20px;
+  color: var(--white);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.expSignatureCardContent {
+  padding: 23px 3px 5px;
+
+  h3 {
+    margin: 0 0 11px;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: 400;
+  }
+
+  p {
+    min-height: 58px;
+    margin: 0 0 18px;
+    color: var(--text);
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--gold);
+    color: var(--navy);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-decoration: none;
+    transition:
+      color 0.3s ease,
+      gap 0.3s ease;
+
+    svg {
+      color: var(--gold);
+    }
+  }
+}
+
+// ============================================
+// CLIENTS
+// ============================================
+
+.expClients {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  background: var(--cream);
+}
+
+.expClientsImage {
+  position: relative;
+  min-height: 800px;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+.expClientsContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 100px clamp(40px, 7vw, 95px);
+
+  h2 {
+    margin: 0 0 19px;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(44px, 4.5vw, 62px);
+    font-weight: 400;
+    letter-spacing: -1.8px;
+    line-height: 1.1;
+
+    em {
+      color: var(--gold);
+      font-weight: 400;
+    }
+  }
+}
+
+.expClientsLead {
+  max-width: 470px;
+  margin: 0 0 30px;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.expClientList {
+  width: 100%;
+  max-width: 520px;
+  border-top: 1px solid #e5e0d7;
+}
+
+.expClientItem {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e5e0d7;
+}
+
+.expClientIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e5d9c6;
+  color: var(--gold);
+}
+
+.expClientText {
+  h3 {
+    margin: 0 0 5px;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 400;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text);
+    font-size: 10px;
+    line-height: 1.7;
+  }
+}
+
+.expClientNumber {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+// ============================================
+// PROCESS
+// ============================================
+
+.expProcess {
+  padding: 120px 9% 130px;
+  background: var(--white);
+}
+
+.expProcessHeader {
+  max-width: 800px;
+  margin: 0 auto 75px;
+  text-align: center;
+
+  .expSectionLabel {
+    justify-content: center;
+  }
+
+  h2 {
+    margin: 0 0 20px;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(42px, 5vw, 65px);
+    font-weight: 400;
+    letter-spacing: -1.8px;
+    line-height: 1.13;
+
+    em {
+      color: var(--gold);
+      font-weight: 400;
+    }
+  }
+
+  > p {
+    max-width: 560px;
+    margin: 0 auto;
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.9;
+  }
+}
+
+.expProcessGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 45px;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.expProcessCard {
+  .expProcessNumber {
+    color: var(--gold);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    font-weight: 400;
+  }
+
+  h3 {
+    margin: 24px 0 12px;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 400;
+  }
+
+  p {
+    max-width: 320px;
+    margin: 0;
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.9;
+  }
+}
+
+.expProcessLine {
+  width: 100%;
+  height: 1px;
+  margin-top: 21px;
+  background: linear-gradient(
+    90deg,
+    var(--gold) 0,
+    #e8e3da 75%,
+    transparent 100%
+  );
+}
+
+// ============================================
+// FINAL CTA
+// ============================================
+
+.expCta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 570px;
+  padding: 100px 8%;
+  overflow: hidden;
+  background: var(--navy-deep);
+  text-align: center;
+}
+
+.expCtaImage,
+.expCtaOverlay {
+  position: absolute;
+  inset: 0;
+}
+
+.expCtaImage {
+  img {
+    object-fit: cover;
+    object-position: center 55%;
+  }
+}
+
+.expCtaOverlay {
+  background: rgba(17, 29, 48, 0.72);
+}
+
+.expCtaContent {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+
+  .expEyebrow {
+    justify-content: center;
+  }
+
+  h2 {
+    margin: 27px 0 20px;
+    color: var(--white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(45px, 6vw, 76px);
+    font-weight: 400;
+    letter-spacing: -2px;
+    line-height: 1.1;
+
+    em {
+      color: var(--gold-light);
+      font-weight: 400;
+    }
+  }
+
+  > p {
+    max-width: 530px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 13px;
+    line-height: 1.9;
+  }
+}
+
+.expCtaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 35px;
+  padding: 17px 22px;
+  border: 1px solid var(--gold-light);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+
+  svg {
+    color: var(--gold-light);
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    background: var(--gold-light);
+    color: var(--navy);
+
+    svg {
+      color: var(--navy);
+      transform: translateX(4px);
+    }
+  }
+}
+
+// ============================================
+// ANIMATION
+// ============================================
+
+@keyframes expHeroReveal {
+  from {
+    opacity: 0.7;
+    transform: scale(1.04);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// ============================================
+// TABLET
+// ============================================
+
+@media (max-width: 1100px) {
+  .expIntro,
+  .expCategories,
+  .expSignature,
+  .expProcess {
+    padding-right: 7%;
+    padding-left: 7%;
+  }
+
+  .expCategoryContent {
+    padding: 42px 35px;
+  }
+
+  .expCategoryImage {
+    min-height: 460px;
+  }
+
+  .expCategoryDetails {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .expSignatureGrid {
+    gap: 30px 20px;
+  }
+
+  .expSignatureImage {
+    height: 235px;
+  }
+
+  .expClientsContent {
+    padding-right: 45px;
+    padding-left: 45px;
+  }
+}
+
+@media (max-width: 850px) {
+  .expHero {
+    min-height: 630px;
+    height: 76vh;
+  }
+
+  .expIntro {
+    padding-top: 90px;
+    padding-bottom: 95px;
+  }
+
+  .expIntroGrid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .expIntroText {
+    max-width: 650px;
+    padding-top: 0;
+  }
+
+  .expCategories {
+    padding-top: 90px;
+    padding-bottom: 100px;
+  }
+
+  .expCategoriesHeader,
+  .expSignatureHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 45px;
+
+    > p {
+      max-width: 560px;
+    }
+  }
+
+  .expCategoryList {
+    gap: 45px;
+  }
+
+  .expCategory,
+  .expCategoryReverse {
+    grid-template-columns: 1fr;
+
+    .expCategoryImage,
+    .expCategoryContent {
+      order: initial;
+    }
+  }
+
+  .expCategoryImage {
+    min-height: 400px;
+  }
+
+  .expCategoryContent {
+    padding: 40px 35px 45px;
+  }
+
+  .expCategoryDetails {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .expSignature {
+    padding-top: 90px;
+    padding-bottom: 100px;
+  }
+
+  .expSignatureGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .expClients {
+    grid-template-columns: 1fr;
+  }
+
+  .expClientsImage {
+    min-height: 440px;
+  }
+
+  .expClientsContent {
+    padding: 80px 8%;
+  }
+
+  .expProcess {
+    padding-top: 90px;
+    padding-bottom: 100px;
+  }
+
+  .expProcessGrid {
+    gap: 28px;
+  }
+}
+
+// ============================================
+// MOBILE
+// ============================================
+
+@media (max-width: 600px) {
+  .expHero {
+    min-height: 620px;
+    height: 78vh;
+    padding: 85px 7% 100px;
+  }
+
+  .expHeroImage img {
+    object-position: 58% center;
+  }
+
+  .expHeroOverlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(15, 26, 44, 0.84),
+        rgba(15, 26, 44, 0.38)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(15, 26, 44, 0.45),
+        transparent 65%
+      );
+  }
+
+  .expHeroContent {
+    h1 {
+      font-size: clamp(48px, 11.5vw, 68px);
+      letter-spacing: -2px;
+    }
+
+    > p {
+      max-width: 390px;
+      font-size: 12px;
+    }
+  }
+
+  .expHeroBottom {
+    right: 7%;
+    bottom: 23px;
+    left: 7%;
+    font-size: 8px;
+    letter-spacing: 1px;
+
+    span:last-child {
+      display: none;
+    }
+  }
+
+  .expIntro {
+    padding: 75px 7% 80px;
+  }
+
+  .expSectionLabel {
+    margin-bottom: 28px;
+    font-size: 9px;
+  }
+
+  .expIntroHeading h2 {
+    font-size: 43px;
+    letter-spacing: -1.3px;
+  }
+
+  .expIntroText .expIntroLead {
+    font-size: 18px;
+  }
+
+  .expCategories {
+    padding: 75px 6% 85px;
+  }
+
+  .expCategoriesHeader {
+    h2 {
+      font-size: 43px;
+      letter-spacing: -1.3px;
+    }
+  }
+
+  .expCategoryList {
+    gap: 30px;
+  }
+
+  .expCategoryImage {
+    min-height: 300px;
+  }
+
+  .expCategoryContent {
+    padding: 32px 23px 35px;
+
+    h3 {
+      font-size: 34px;
+    }
+
+    h4 {
+      font-size: 16px;
+    }
+  }
+
+  .expCategoryIcon {
+    width: 43px;
+    height: 43px;
+    margin-bottom: 22px;
+  }
+
+  .expCategoryDescription {
+    font-size: 11px;
+  }
+
+  .expCategoryDetails {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .expSignature {
+    padding: 80px 7% 85px;
+  }
+
+  .expSignatureHeader {
+    h2 {
+      font-size: 45px;
+    }
+  }
+
+  .expSignatureGrid {
+    grid-template-columns: 1fr;
+    gap: 33px;
+  }
+
+  .expSignatureImage {
+    height: 280px;
+  }
+
+  .expSignatureCardContent {
+    h3 {
+      font-size: 24px;
+    }
+
+    p {
+      min-height: 0;
+    }
+  }
+
+  .expClientsImage {
+    min-height: 330px;
+  }
+
+  .expClientsContent {
+    padding: 75px 7% 85px;
+
+    h2 {
+      font-size: 45px;
+    }
+  }
+
+  .expClientItem {
+    grid-template-columns: 37px 1fr auto;
+    gap: 10px;
+    padding: 17px 0;
+  }
+
+  .expClientIcon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .expClientText {
+    h3 {
+      font-size: 16px;
+    }
+
+    p {
+      font-size: 9px;
+    }
+  }
+
+  .expProcess {
+    padding: 80px 7% 85px;
+  }
+
+  .expProcessHeader {
+    margin-bottom: 50px;
+
+    h2 {
+      font-size: 42px;
+      letter-spacing: -1.3px;
+    }
+  }
+
+  .expProcessGrid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .expProcessCard {
+    h3 {
+      margin-top: 17px;
+      font-size: 22px;
+    }
+
+    p {
+      max-width: 100%;
+    }
+  }
+
+  .expProcessLine {
+    margin-top: 14px;
+  }
+
+  .expCta {
+    min-height: 490px;
+    padding: 75px 7%;
+  }
+
+  .expCtaContent {
+    h2 {
+      font-size: 43px;
+      letter-spacing: -1.3px;
+    }
+
+    > p {
+      font-size: 12px;
+    }
+  }
+}
+
+// ============================================
+// ACCESSIBILITY
+// ============================================
+
+@media (prefers-reduced-motion: reduce) {
+  .experiencesPage *,
+  .experiencesPage *::before,
+  .experiencesPage *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

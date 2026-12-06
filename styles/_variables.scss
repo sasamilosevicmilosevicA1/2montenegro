@@ -1,0 +1,36 @@
+
+// =================================
+// 2MONTENEGRO DESIGN SYSTEM
+// =================================
+
+// COLORS
+$navy: #102638;
+$navy-dark: #091b29;
+$navy-light: #1c3a50;
+
+$gold: #d5ad69;
+$gold-light: #e8c990;
+
+$white: #ffffff;
+$off-white: #f5f2ec;
+
+$text-dark: #172536;
+$text-light: #ffffff;
+$text-muted: #777f87;
+
+// TYPOGRAPHY
+$font-heading: var(--font-heading), serif;
+$font-body: var(--font-body), sans-serif;
+
+// LAYOUT
+$container-width: 1440px;
+$container-padding: 40px;
+
+// TRANSITIONS
+$transition: all 0.4s ease;
+$transition-fast: all 0.25s ease;
+
+// Z-INDEX
+$z-header: 1000;
+$z-overlay: 2000;
+$z-modal: 3000;
