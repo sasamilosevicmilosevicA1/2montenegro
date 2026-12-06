@@ -64,7 +64,7 @@ const experiences = [
     title: "For Event Planners",
     description:
       "Bring extraordinary events to life in Montenegro. From exclusive venues and corporate gatherings to incentive events and bespoke celebrations, we take care of every detail from concept to execution.",
-    image: "/images/EventPlanners.jpg",
+    image: "/images/EventsPlanners.jpg",
     href: "/experiences/event-planners",
     Icon: CalendarDays,
     number: "06",
