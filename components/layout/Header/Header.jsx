@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -77,6 +76,7 @@ export default function Header() {
       } ${menuOpen ? styles.menuActive : ""}`}
     >
       <div className={styles.container}>
+
         {/* LOGO */}
         <Link
           href="/"
@@ -162,16 +162,25 @@ export default function Header() {
         <div className={styles.companyInfo}>
           <h3>2Montenegro DMC</h3>
 
+          {/* EMAIL */}
           <a href="mailto:info@2montnegrodmc.me">
             <Mail size={15} />
             info@2montnegrodmc.me
           </a>
 
+          {/* FIRST PHONE NUMBER */}
           <a href="tel:+38268118888">
             <Phone size={15} />
             +382 68 118 888
           </a>
 
+          {/* SECOND PHONE NUMBER */}
+          <a href="tel:+38268050678">
+            <Phone size={15} />
+            +382 68 050 678
+          </a>
+
+          {/* COMPANY PIB */}
           <p>
             <Building2 size={15} />
             PIB: 03733211
@@ -183,5 +192,5 @@ export default function Header() {
         </p>
       </div>
     </header>
-  );
+   );
 }

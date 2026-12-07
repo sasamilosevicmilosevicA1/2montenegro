@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import Image from "next/image";
 
@@ -42,6 +41,7 @@ const socialLinks = [
 export default function Footer() {
   return (
     <footer className={styles.footer}>
+
       {/* MAIN FOOTER */}
       <div className={styles.footerMain}>
         <div className={styles.footerGrid}>
@@ -97,10 +97,12 @@ export default function Footer() {
             </h3>
 
             <div className={styles.companyInfo}>
+
               <p className={styles.companyName}>
                 2Montenegro DMC
               </p>
 
+              {/* EMAIL */}
               <a
                 href="mailto:info@2montnegrodmc.me"
                 className={styles.contactItem}
@@ -109,29 +111,30 @@ export default function Footer() {
                 <span>info@2montnegrodmc.me</span>
               </a>
 
+              {/* PHONE NUMBER 1 */}
               <a
                 href="tel:+38268118888"
                 className={styles.contactItem}
               >
                 <Phone size={16} />
-                <span>+382 66 11 88 88</span>
-                
+                <span>+382 68 118 888</span>
               </a>
-               <a
-                href="tel:+38268118888"
+
+              {/* PHONE NUMBER 2 */}
+              <a
+                href="tel:+38268050678"
                 className={styles.contactItem}
               >
                 <Phone size={16} />
                 <span>+382 68 050 678</span>
-                
               </a>
-              
-              
 
+              {/* PIB */}
               <div className={styles.contactItem}>
                 <Building2 size={16} />
                 <span>PIB: 03733211</span>
               </div>
+
             </div>
           </div>
 
@@ -194,6 +197,7 @@ export default function Footer() {
       {/* BOTTOM BAR */}
       <div className={styles.footerBottom}>
         <div className={styles.bottomInner}>
+
           <p className={styles.copyright}>
             © 2026 2Montenegro DMC.
             <span> All rights reserved.</span>
@@ -214,6 +218,7 @@ export default function Footer() {
           <p className={styles.bottomLocation}>
             Made with care in Montenegro
           </p>
+
         </div>
       </div>
 

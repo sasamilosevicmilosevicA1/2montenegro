@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -149,8 +148,14 @@ export default function ContactPage() {
 
                 <div>
                   <small>PHONE</small>
+
                   <a href="tel:+38268118888">
                     +382 68 118 888
+                    <ArrowUpRight size={14} />
+                  </a>
+
+                  <a href="tel:+38268050678">
+                    +382 68 050 678
                     <ArrowUpRight size={14} />
                   </a>
                 </div>
